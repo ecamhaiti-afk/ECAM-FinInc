@@ -1,0 +1,1653 @@
+<!doctype html>
+<!-- ECAM FinInc V54.8 TEST — mobile et session inactive (base V54.6.1) -->
+<!-- ECAM FinInc V54.6.1 — retrait mise à niveau des nouvelles preuves -->
+<!-- ECAM FinInc V54.6 | formulaire de preuves, périodes futures et décimales | 2026-12-07 -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12306B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ECAM FinInc">
+<title>ECAM FinInc — Portail des associé-e-s</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<script src="./ecam-netlify-rpc.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--ink:#12306B;--text:#2A4364;--mut:#74839A;--blue:#12306B;--blue-soft:#EAF0FA;--gold:#D69B38;--gold-soft:#F6EAD6;--green:#1C8A62;--green-soft:#EDF7F0;--red:#C94B59;--red-soft:#FAECEE;--bg:#F3F5FA;--surface:#FFFFFF;--line:#DCE3EE;--shadow:0 1px 2px rgba(18,48,107,.04),0 8px 22px -16px rgba(18,48,107,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+
+
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{background:#F3F5FA!important;color:#233A58!important;color-scheme:light!important}body{margin:0;background:#F3F5FA!important;color:var(--text);font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:40}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{max-width:560px;margin:auto;min-height:100vh;padding-bottom:96px;background:linear-gradient(180deg,#F8FAFD 0%,#F5F7FB 72%,#F4F1EA 100%)!important}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:52px;height:52px;border-radius:13px;background:#fff;display:grid;place-items:center;position:relative;padding:3px;overflow:hidden;flex:none}.mark img{width:100%;height:100%;object-fit:contain;display:block}
+.mark::after{content:"";position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid var(--surface)}
+.brand h1{margin:0;font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.1}.brand h1 .accent{color:var(--gold)}
+.brand p{margin:2px 0 0;font-size:11px;color:var(--mut)}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);display:grid;place-items:center;position:relative}
+.dot{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid var(--bg)}
+main{padding:20px 18px}
+.page{display:none}.page.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page.on{animation:none}}
+.head{margin-bottom:16px}
+.head h2{margin:0;font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.15}
+.head p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.row{display:flex;gap:13px;align-items:flex-start}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
+.ib{background:var(--blue-soft);color:var(--blue)}.ig{background:var(--green-soft);color:var(--green)}.io{background:var(--gold-soft);color:#B97410}.ir{background:var(--red-soft);color:var(--red)}
+
+
+.ttl{font-weight:700;color:var(--ink);font-size:15px;line-height:1.3}
+.sm{font-size:12px;color:var(--mut);line-height:1.5;margin-top:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;border:0;border-radius:12px;padding:0 18px;background:var(--ink);color:var(--surface);font-weight:700;font-size:14px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.out{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.full{width:100%}
+.welcome{background:linear-gradient(135deg,#184A8F,#2B68C7);color:var(--surface);border:0;position:relative;overflow:hidden}
+.welcome::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;border:26px solid rgba(232,163,61,.28)}
+.welcome .sm{color:rgba(255,255,255,.7)}
+.welcome h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25;max-width:80%}
+.welcome .btn{background:var(--gold);color:#2B1A00}
+.welcome .btn.out{background:rgba(255,255,255,.1);color:#fff;border:0}
+
+
+.hero{background:linear-gradient(135deg,#184A8F,#2B68C7);color:var(--surface);border-radius:22px;padding:22px 20px 18px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;bottom:-60px;width:180px;height:180px;border-radius:50%;border:30px solid rgba(232,163,61,.25)}
+.hero small{font-size:12px;opacity:.75}
+.hero .big{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:6px 0 2px}
+.hero .big span{font-size:15px;font-weight:600;opacity:.7;margin-left:4px;letter-spacing:0}
+.hero .tag{display:inline-flex;gap:6px;align-items:center;margin-top:12px;padding:6px 11px;border-radius:20px;background:rgba(255,255,255,.12);font-size:12px;font-weight:600;position:relative;z-index:1}
+/* ECAM Réseau V47.0 — thème MuSo Ensemble inspiré du billet USD */
+body.theme-muso .welcome{
+  background:
+    radial-gradient(circle at 83% 26%,rgba(255,255,255,.58) 0 7%,transparent 7.5%),
+    repeating-linear-gradient(18deg,rgba(38,79,55,.035) 0 1px,transparent 1px 6px),
+    linear-gradient(135deg,#EEF3EA 0%,#DCE6D7 48%,#A9BCA8 100%) !important;
+  color:#173F2B !important;
+  border:1px solid rgba(49,92,73,.20) !important;
+  box-shadow:0 12px 28px rgba(49,92,73,.12);
+}
+body.theme-muso .welcome::after{
+  content:"100";
+  position:absolute;
+  right:-18px;
+  top:-34px;
+  font-size:126px;
+  line-height:1;
+  font-weight:800;
+  color:rgba(49,92,73,.13);
+  -webkit-text-stroke:2px rgba(186,137,45,.28);
+  transform:rotate(-2deg);
+  pointer-events:none;
+}
+body.theme-muso .welcome h3,
+body.theme-muso .welcome .sm{color:#173F2B !important}
+body.theme-muso .welcome .btn{
+  background:#C9942E;
+  color:#102D20;
+  border-color:#C9942E
+}
+body.theme-muso .welcome .btn.out{
+  background:rgba(255,255,255,.64);
+  color:#173F2B;
+  border-color:#315C49
+}
+body.theme-muso .hero{
+  background:linear-gradient(135deg,#315C49,#6F8174);
+}
+body.theme-muso .hero::after{
+  border-color:rgba(201,148,46,.28)
+}
+body.theme-muso .nav.on{color:#315C49}
+body.theme-muso .nav.on svg{stroke:#315C49}
+body.theme-muso .accent{color:#C9942E}
+body.theme-muso .welcome-intro{display:none}
+
+
+
+.list{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.li{display:flex;align-items:center;gap:13px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .ic{width:38px;height:38px;border-radius:11px}
+.li .lab{flex:1;min-width:0}
+.li .lab b{display:block;font-size:13px;font-weight:600;color:var(--ink)}
+.li .lab span{font-size:11px;color:var(--mut)}
+.li .val{font-weight:800;color:var(--ink);font-size:14px;text-align:right;white-space:nowrap}
+.sec{font-weight:800;color:var(--ink);font-size:16px;margin:24px 0 10px;letter-spacing:-.01em}
+.prime{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--gold-soft);margin-top:14px}
+.prime b{color:var(--ink);font-size:14px}
+.prime p{margin:2px 0 0;font-size:12px;color:var(--text)}
+body.theme-muso .prime{background:#E8F3EC}
+body.theme-muso .prime b{color:#173F2B}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.table table{border-collapse:collapse;min-width:720px;width:100%;font-size:12px}
+.table th,.table td{padding:11px 13px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}
+.table th{background:var(--bg);color:var(--mut);font-weight:600;font-size:11px}
+.table tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;background:var(--green-soft);color:var(--green)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;color:var(--text);font-weight:600;margin-bottom:5px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:16px;min-height:46px}
+.field input:focus,.field select:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px var(--blue-soft)}
+.pin-field{position:relative}
+.pin-field input{padding-right:54px}
+.pin-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:10px;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+.pin-toggle:hover{background:rgba(18,48,107,.06);color:var(--blue)}
+.pin-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.pin-toggle .pin-eye{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pin-toggle .eye-closed{display:none}
+.pin-toggle[aria-pressed="true"] .eye-open{display:none}
+.pin-toggle[aria-pressed="true"] .eye-closed{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notice{padding:12px 14px;border-radius:12px;background:var(--blue-soft);color:var(--text);font-size:12px;line-height:1.55;margin-top:12px}
+.loan-top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.loan-top .big{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green),var(--blue))}
+.bar-l{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.plus-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plus-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;min-height:140px;box-shadow:var(--shadow)}
+.plus-card .ic{margin-bottom:14px}
+.subpage{display:none}.subpage.on{display:block}
+.back{border:0;background:none;color:var(--blue);font-weight:700;padding:4px 0 14px;display:inline-flex;gap:6px;align-items:center}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0}
+.check{padding:10px 8px;border-radius:12px;background:var(--bg);text-align:center}
+.check span{display:block;font-size:11px;color:var(--mut)}
+.check b{font-size:12px;color:var(--ink)}
+.check.ok b{color:var(--green)}.check.bad b{color:var(--red)}
+.doc{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.doc .chev{margin-left:auto;color:var(--mut)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,560px);display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:30}
+.nav{min-height:54px;border:0;background:none;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;position:relative}
+.nav.on{color:var(--ink);font-weight:800}
+.nav.on::before{content:"";position:absolute;top:-7px;width:24px;height:3px;border-radius:2px;background:var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);width:min(92%,420px);padding:13px 16px;border-radius:14px;background:var(--ink);color:var(--surface);font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+
+@media(max-width:360px){.two,.plus-grid{grid-template-columns:1fr}}
+
+.hidden{display:none!important}.grow{flex:1;min-width:0}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px 18px;background:linear-gradient(180deg,#FFFFFF,#FFFDF8)}
+.login-card{width:min(100%,420px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.login-brand{text-align:center;margin-bottom:16px}.login-brand img{width:92px;height:92px;object-fit:contain}.login-brand h1{margin:7px 0 2px;color:var(--ink)}.login-brand p{margin:0;color:var(--mut);font-size:12px}
+.login-motto{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 4px;padding:8px 12px;width:max-content;max-width:100%;border-radius:999px;background:linear-gradient(90deg,rgba(18,48,107,.055),rgba(214,155,56,.08));border:1px solid rgba(18,48,107,.08);font-size:11px;font-weight:700;letter-spacing:.015em;color:var(--text);white-space:nowrap}
+.login-motto .motto-word{display:inline-flex;align-items:center;gap:8px}.login-motto .motto-word:not(:last-child)::after{content:'•';color:var(--gold);font-size:10px;font-weight:800}
+@media(max-width:380px){.login-motto{font-size:10px;gap:6px;padding:8px 10px}.login-motto .motto-word{gap:6px}}
+.loading{position:fixed;inset:0;background:rgba(18,58,115,.07);backdrop-filter:blur(1px);display:grid;place-items:center;z-index:100}.loading.hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}.loading-card{background:var(--surface);border-radius:14px;padding:15px 18px;box-shadow:var(--shadow);font-weight:700;color:var(--ink)}
+.loan-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.loan-card .loan-top{align-items:flex-start}.loan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.loan-stat{padding:10px;border-radius:12px;background:var(--bg)}.loan-stat small{display:block;font-size:10px;color:var(--mut)}.loan-stat strong{display:block;margin-top:3px;font-size:13px;color:var(--ink)}.loan-status{padding:5px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:10px;font-weight:800;height:max-content}
+.proof-item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface);margin-bottom:8px}.proof-meta{margin-top:5px;color:var(--mut);font-size:11px;line-height:1.5}.status-pill{align-self:start;padding:6px 8px;border-radius:999px;font-size:10px;font-weight:900;background:#eef3f8;color:#465b78}.status-pill.valid{background:var(--green-soft);color:var(--green)}.proof-actions{display:flex;gap:7px;margin-top:8px}
+.msg{padding:12px 14px;border-radius:12px;background:var(--blue-soft);color:var(--text);font-size:12px;line-height:1.55;margin-top:12px}.msg.error{background:var(--red-soft);color:var(--red)}.msg.ok{background:var(--green-soft);color:var(--green)}
+
+html,body{background:#F3F5FA!important;color:#2A4364!important;color-scheme:light!important}
+body{background:#F3F5FA!important}
+.login-wrap{background:linear-gradient(180deg,#F8FAFD 0%,#F5F7FB 72%,#F4F1EA 100%)!important}
+.login-card,.card:not(.welcome),.table,.list,.plus-card,.doc,.loan-card,.proof-item,.check,.metric{background:#FFFFFF!important;border-color:#DCE3EE!important;box-shadow:0 1px 2px rgba(18,48,107,.04),0 6px 18px -12px rgba(18,48,107,.10)!important}
+.field input,.field select{background:#F1F4FA!important;border-color:#DCE3EE!important}
+.notice,.msg{background:#EAF0FA!important;color:#2A4364!important}
+.top,nav,.icon-btn{background:#FFFFFF!important;border-color:#DCE3EE!important}
+.btn{background:#12306B!important}
+.btn.out{background:#FFFFFF!important;color:#12306B!important;border-color:#DCE3EE!important}
+
+
+.top-actions{display:flex;align-items:center;gap:8px}
+.logout-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);display:grid;place-items:center}
+.logout-btn:active{transform:scale(.98)}
+.logout-row{margin-top:16px}
+.logout-row .btn{width:100%;background:#fff!important;color:var(--red)!important;border:1px solid #F1C8CE!important}
+
+
+/* ===== CORRECTION FINALE : ENTÊTE ACCUEIL RÉTABLIE ===== */
+.card.welcome{
+  background:linear-gradient(135deg,#184A8F 0%,#2B68C7 100%) !important;
+  color:#FFFFFF !important;
+  border:0 !important;
+  box-shadow:0 8px 22px -14px rgba(18,48,107,.28) !important;
+  min-height:168px;
+  padding:20px 18px !important;
+}
+.card.welcome::after{
+  content:"" !important;
+  position:absolute !important;
+  right:-40px !important;
+  top:-40px !important;
+  width:150px !important;
+  height:150px !important;
+  border-radius:50% !important;
+  border:26px solid rgba(232,163,61,.30) !important;
+  pointer-events:none;
+}
+.card.welcome .sm,
+.card.welcome #welcomeAccount{
+  color:rgba(255,255,255,.78) !important;
+  position:relative;
+  z-index:2;
+}
+.card.welcome h3,
+.card.welcome #welcomeName{
+  color:#FFFFFF !important;
+  position:relative;
+  z-index:2;
+}
+.card.welcome .actions{
+  position:relative;
+  z-index:2;
+}
+.card.welcome .btn{
+  background:#E8A33D !important;
+  color:#2B1A00 !important;
+  border:0 !important;
+}
+.card.welcome .btn.out{
+  background:rgba(255,255,255,.12) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+}
+
+
+/* ===== HISTORIQUE DÉTAILLÉ DES REMBOURSEMENTS ===== */
+.loan-history-toggle{width:100%;margin-top:12px}
+.loan-history{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.loan-history.on{display:block}
+.loan-history-title{font-weight:800;color:var(--ink);font-size:14px;margin-bottom:8px}
+.loan-history-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.loan-history-table{border-collapse:collapse;min-width:760px;width:100%;font-size:11px}
+.loan-history-table th,.loan-history-table td{padding:10px 11px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}
+.loan-history-table th{background:var(--bg);color:var(--mut);font-weight:700}
+.loan-history-table tr:last-child td{border-bottom:0}
+.loan-history-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.loan-history-empty{padding:12px;border-radius:12px;background:var(--blue-soft);color:var(--text);font-size:12px}
+
+
+
+/* =====================================================================
+   ECAM RÉSEAU V47.0.2 — BANDEAU MUSO ENSEMBLE
+   Design approuvé : inspiration billet américain de 100 USD
+   MIDEM reste strictement inchangé.
+   ===================================================================== */
+body.theme-muso .card.welcome{
+  min-height:168px !important;
+  padding:20px 18px !important;
+  color:#173F2B !important;
+  border:1px solid rgba(58,92,72,.22) !important;
+  box-shadow:0 10px 24px -14px rgba(44,76,59,.30) !important;
+  background:
+    linear-gradient(90deg,
+      rgba(246,249,242,.97) 0%,
+      rgba(235,242,230,.94) 43%,
+      rgba(209,224,207,.88) 72%,
+      rgba(185,207,187,.90) 100%
+    ) !important;
+  isolation:isolate;
+}
+
+/* Motif de gravure très léger — évocation du billet sans reproduire le billet réel */
+body.theme-muso .card.welcome::before{
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  pointer-events:none !important;
+  opacity:.78;
+  background:
+    repeating-radial-gradient(
+      ellipse at 78% 48%,
+      rgba(49,92,73,.075) 0 1px,
+      transparent 1px 7px
+    ),
+    repeating-linear-gradient(
+      14deg,
+      rgba(49,92,73,.040) 0 1px,
+      transparent 1px 7px
+    );
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 35%,#000 70%);
+}
+
+/* Grand 100 décoratif comme dans la maquette approuvée */
+body.theme-muso .card.welcome::after{
+  content:"100" !important;
+  position:absolute !important;
+  right:-8px !important;
+  top:-20px !important;
+  width:auto !important;
+  height:auto !important;
+  border:0 !important;
+  border-radius:0 !important;
+  font-family:Georgia,"Times New Roman",serif !important;
+  font-size:112px !important;
+  line-height:1 !important;
+  font-weight:700 !important;
+  letter-spacing:-10px !important;
+  color:rgba(53,91,67,.15) !important;
+  -webkit-text-stroke:2px rgba(165,125,43,.28) !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45) !important;
+  transform:none !important;
+  z-index:1 !important;
+  pointer-events:none !important;
+}
+
+/* Cercle/ruban décoratif à droite, rappel du graphisme du billet */
+body.theme-muso #welcomeCard{
+  background-image:
+    radial-gradient(circle at 88% 48%,
+      transparent 0 48px,
+      rgba(52,92,69,.20) 49px 62px,
+      transparent 63px
+    ),
+    linear-gradient(90deg,
+      rgba(246,249,242,.97) 0%,
+      rgba(235,242,230,.94) 43%,
+      rgba(209,224,207,.88) 72%,
+      rgba(185,207,187,.90) 100%
+    ) !important;
+}
+
+body.theme-muso .card.welcome .welcome-intro{
+  display:none !important;
+}
+
+body.theme-muso .card.welcome h3,
+body.theme-muso .card.welcome #welcomeName{
+  color:#173F2B !important;
+  max-width:72% !important;
+  font-weight:800 !important;
+  position:relative !important;
+  z-index:3 !important;
+}
+
+body.theme-muso .card.welcome .sm,
+body.theme-muso .card.welcome #welcomeAccount{
+  color:#365846 !important;
+  position:relative !important;
+  z-index:3 !important;
+}
+
+body.theme-muso .card.welcome .actions{
+  position:relative !important;
+  z-index:3 !important;
+}
+
+body.theme-muso .card.welcome .btn{
+  background:#E6A62C !important;
+  color:#17351F !important;
+  border:1px solid rgba(173,121,28,.28) !important;
+  box-shadow:0 3px 8px rgba(151,108,30,.14) !important;
+}
+
+body.theme-muso .card.welcome .btn.out{
+  background:rgba(250,252,247,.76) !important;
+  color:#173F2B !important;
+  border:1px solid rgba(49,92,73,.48) !important;
+  box-shadow:none !important;
+}
+
+@media(max-width:520px){
+  body.theme-muso .card.welcome::after{
+    font-size:92px !important;
+    right:-10px !important;
+    top:-9px !important;
+    letter-spacing:-8px !important;
+  }
+  body.theme-muso #welcomeCard{
+    background-image:
+      radial-gradient(circle at 91% 38%,
+        transparent 0 41px,
+        rgba(52,92,69,.18) 42px 54px,
+        transparent 55px
+      ),
+      linear-gradient(90deg,
+        rgba(246,249,242,.98) 0%,
+        rgba(235,242,230,.96) 50%,
+        rgba(190,210,190,.92) 100%
+      ) !important;
+  }
+  body.theme-muso .card.welcome h3,
+  body.theme-muso .card.welcome #welcomeName{
+    max-width:75% !important;
+  }
+}
+
+
+/* V47.0.4 — Accueil MuSo complet */
+body.theme-muso #meetingTitle{color:#173F2B}
+body.theme-muso #meetingDescription,
+body.theme-muso #meetingTime{color:#365846}
+body.theme-muso #cefCard .ttl{color:#173F2B}
+
+
+
+/* V47.0.6 — correction définitive du bandeau MuSo :
+   aucun bleu MIDEM ne doit écraser le thème billet 100 USD. */
+body.theme-muso #welcomeCard.card.welcome{
+  background-color:#E8EFE3 !important;
+  background-image:
+    radial-gradient(circle at 87% 40%,
+      transparent 0 46px,
+      rgba(61,101,76,.24) 47px 60px,
+      transparent 61px),
+    repeating-linear-gradient(
+      14deg,
+      rgba(49,92,73,.035) 0 1px,
+      transparent 1px 7px),
+    linear-gradient(
+      90deg,
+      #F4F7EF 0%,
+      #E8EFE3 44%,
+      #D5E2D2 72%,
+      #BFD1C0 100%) !important;
+  color:#173F2B !important;
+  border:1px solid rgba(49,92,73,.20) !important;
+}
+body.theme-muso #welcomeCard #welcomeName{
+  color:#123B28 !important;
+}
+body.theme-muso #welcomeCard #welcomeAccount{
+  color:#456653 !important;
+}
+body.theme-muso #welcomeCard .welcome-intro{
+  display:none !important;
+}
+
+
+
+/* ================================================================
+   ECAM FININC — ÉCRAN DE CONNEXION ÉPURÉ
+   ================================================================ */
+#loginScreen{
+  background:
+    radial-gradient(circle at 12% 10%,rgba(34,92,160,.09),transparent 32%),
+    radial-gradient(circle at 88% 86%,rgba(41,101,70,.10),transparent 33%),
+    #F5F7FA;
+}
+#loginScreen .login-card{
+  border:1px solid rgba(25,55,90,.10);
+  box-shadow:0 22px 60px -32px rgba(25,48,77,.34);
+}
+#loginScreen .ecam-network-brand{
+  padding-bottom:4px;
+}
+#loginScreen .ecam-network-brand h1{
+  letter-spacing:-.03em;
+}
+#loginScreen .ecam-network-brand p{
+  margin-bottom:10px;
+}
+
+
+
+/* ECAM FinInc — écran d'entrée épuré */
+#loginScreen .ecam-network-brand h1{
+  color:#0B3478;
+}
+#loginScreen .ecam-network-brand h1 .accent{
+  color:#D89A16;
+}
+#loginScreen .ecam-network-brand p{
+  margin-top:4px;
+}
+#loginScreen #loginMsg:empty{
+  display:none;
+}
+#loginScreen .login-card{
+  padding:28px 24px 26px;
+  max-width:420px;
+}
+#loginScreen .ecam-network-brand img{
+  margin-bottom:10px;
+}
+#loginScreen .ecam-network-brand h1{
+  margin:2px 0 0;
+}
+#loginScreen .ecam-network-brand p{
+  margin:5px 0 22px;
+}
+#loginScreen form{
+  margin-top:0;
+}
+#loginScreen .btn.full{
+  margin-top:4px;
+}
+
+
+/* ECAM FinInc — connexion en deux étapes, sans second portail */
+.ecam-welcome-choice{display:grid;gap:6px;text-align:center;background:var(--blue-soft);color:var(--ink);padding:16px 12px;border-radius:14px;margin:0 0 18px}
+.ecam-welcome-choice strong{font-size:17px;line-height:1.35}
+.ecam-welcome-choice span{font-size:13px;color:var(--text);overflow-wrap:anywhere}
+#ecamPinStep .btn.out{background:#fff!important;color:var(--ink)!important}
+
+
+/* ECAM FinInc — V54 TEST / ECAM Gestion V46.20 : cartes de circonstance */
+#ecamCircCards:empty{display:none}
+#ecamCircCards{margin:0 0 16px;display:grid;gap:12px}
+.ecam-circ{position:relative;overflow:hidden;color:#fff;border-radius:18px;padding:20px 48px 20px 22px;border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 28px rgba(10,30,51,.20);background:linear-gradient(135deg,#0f3c85,#1a6fd0)}
+.ecam-circ[data-mut="MUSO"]{background:linear-gradient(135deg,#0a5e47,#10a37f)}
+.ecam-circ:after{content:'';position:absolute;right:-40px;top:-70px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.24);pointer-events:none}
+.ecam-circ h3{margin:0 0 8px;font-size:clamp(20px,3vw,26px);letter-spacing:-.02em;color:#fff;line-height:1.25}
+.ecam-circ p{margin:0;font-size:15px;line-height:1.55;color:#eaf3fb;max-width:66ch;white-space:pre-line;overflow-wrap:anywhere}
+.ecam-circ button{position:absolute;right:12px;top:12px;z-index:1;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.13);color:#fff;border-radius:999px;width:32px;height:32px;font-size:21px;line-height:1;cursor:pointer}
+.ecam-circ button:hover{background:rgba(255,255,255,.27)}
+.ecam-circ button:focus-visible{outline:3px solid #f7cf76;outline-offset:2px}
+@media(max-width:600px){.ecam-circ{padding:17px 44px 17px 16px}.ecam-circ h3{font-size:20px}.ecam-circ p{font-size:14px}}
+</style>
+<style id="ecam-contraste-v543">
+:root {
+  --text: #20364D !important;
+  --mut: #42566C !important;
+  --ink: #102B58 !important;
+  --red: #A52639 !important;
+  --green: #176347 !important;
+}
+body { font-weight: 500; }
+.field label, .table th, .loan-history-table th, .nav { font-weight: 700; }
+.field input::placeholder { color: #536478; opacity: 1; }
+.notice, .msg, .proof-meta, .loan-history-empty { font-weight: 500; }
+.msg.error { color: #921D30 !important; background: #FCE9ED !important; font-weight: 700; }
+.msg.ok { color: #13573E !important; }
+</style>
+<style id="ecam-mobile-session-v547">
+html,body{width:100%;min-height:100%;-webkit-text-size-adjust:100%}
+.app,.login-wrap{min-height:100vh;min-height:100dvh}
+.app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.login-wrap{padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+body.ecam-session-concealed #portal,body.ecam-session-concealed dialog,body.ecam-session-concealed #toast{visibility:hidden!important}
+@media(max-width:600px){
+  .app{width:100%;max-width:none}
+  main{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-top:14px}
+  .top{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  nav{width:100%;padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+  .login-wrap{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .login-card{width:min(100%,420px)}
+  #loginScreen input{font-size:16px}
+}
+</style>
+<style id="ecam-proof-v546">
+#proofForm .proof-period-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#proofForm .proof-period-controls select,#proofForm .proof-period-controls input{min-width:0;padding:10px 7px}
+#proofForm .two>.field{min-width:0}
+#proofForm button:disabled{opacity:.55;cursor:wait}
+@media(max-width:440px){#proofForm>.two:first-child{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.500-1.500-2.500-1.500-1.400 0-2.500.8-2.500 2s1 1.700 2.500 2 2.500.8 2.500 2-1.100 2-2.500 2c-1.100 0-2-.5-2.500-1.500M12 6.500V8M12 16v1.500"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="19" cy="12" r="1.200"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2 0-4-1-4-2.500S10 3 12 8c2-5 4-4.500 4-2.500S14 8 12 8z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+<symbol id="i-vote" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M5 4h14v16H5z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.500"/><circle cx="17" cy="17" r="2.500"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2zM16 14.500h.01"/></symbol>
+<symbol id="i-in" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h5"/><path d="M14 8l4 4-4 4"/><path d="M18 12H9"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol>
+</defs></svg>
+
+
+<section id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand ecam-network-brand">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCADqANoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9U6KKKACiiigAooooAKKKKAE2ijaKMijIoAWikBzSFgBk9KAHUU3eOOetG4YzSAdRTdw60bhjNMB1FIGBoJxQAtFJupaACiiigAooooAKKKKACiiigAooooAKKKKACikJxRuoAF6Udab5gNUtW1yx0LT5r7UbuGxs4V3SXE7hEUe5NCTbsg2Lu4D+uKiuLuK2heWWVYokGWd2CqPqT0r4y+NX/BSDw34Z8/TvAlmfEmoDKfbpcpbK3qo6uPyr4j+J37SnxC+LFzJJrviO5NqxytlbN5UCj2VcZP1r6LB5FisXZy91PucNTFwp7an6l+P/ANrj4V/DkSJqPim3u7qPra6d/pEh+m3j9a+f/Fn/AAVA8OWkjRaB4VvtRUfduLuVYlP/AAEAn9a/OUtuyS3Pzcdc5/WivqqHDmFh8bcvwOKWMqS0jY+ydW/4Kc+OrsyCw8PaPYryEY73YenU4rlL7/gov8YLmbfb3ml2ke3HlrYK/P1avmGivUjlGCgtaSZzfWKr6n1Dp/8AwUa+L9uzfabnS7tW6BrFU2/98112kf8ABTzxtbso1Dw3pF5GfvFGkRx+RxXxhRRLJsFNaUkhfWavc/STwn/wU88I37iPX/DWo6SneW2dZ1P/AAHg/rX0F4B/ak+GPxHZI9I8VWQumAP2W7fyJAT2w2AT9Ca/FmlWV42Uxkh1KsCpwxYdxivKrcN4af8ADbj+J0xxlSOj1P34injljV0cOjDIZTkH6GnlwATnj3r8YPhb+1b8SfhLNGuleIJrvT0OWsNQYzREfj0/DmvuT4J/8FDPBvjtrfTfGEX/AAimsN+7ErsWtJW74bqv0OfrXyeMyPFYRNpc0V1R3U8XCpvofXwGKKq2epW2pWsVxazx3MEihklhcMjA9CrDgj3FWfMHTvnGK8CzTsztuh1FJkUtAwooooAKKKKACiiigAooooATtzUbSLgZpfMXkA59hXy1+1x+2DY/A20k8P6A0Go+MbmLKRk7o7FT/HIB/Ef4V9cZ4PO+Hw9TFVPZ01dmdSapx5nseg/tAftQ+EfgDpe7U5/t+uSrm20i2YebIexY/wAC+569ga/L/wCN37THjT47am76zfta6SGzDpNoxWCMepH8R9zXnfibxPqnjDWrzWNavp9R1K7ffNPO24s3r7D2rLr9Qy3JqGCjzzXNPu9jw62JlVfLF2R13wv+FXiL4weKodA8N2TXd3IpaSRziOFRwWZv4QDx/KvtHw7/AMEwbL+zUOueMblb5l3MthAvlq3tuya9Q/4J/wDwzs/B/wAC7HXjbqNW8QPJdXExHz+WrssKZ7LtUtj1c19PV8zmWd13XlCg+WMTto4WPLzSPy9+O37Avif4Y6Tda74du/8AhKNHtxvmhCbbmNR95to4YL3xjFfKfr7f4ZI/AAmv3raNXQqyqytncpGc56/n39a/H79sP4b2nwx+PniLTNPiSDTbpk1C2iUYEayLllH0cv8AgMV7GR5vUxU5Yevq1sznxWHVNc0Txak6gEHhuh9eQP5n9DSnjqMdMV9Xfskfsnx+OrW48d+ObZrfwbZxPNbwzAp9tKqcuc9I1ADD+8QPQ5+nxWLp4KmqlTrsjgp05VpWR8ongkdcZ/Tr+XH50V9L/thfsr3XwY8QS+IdAtnuPBN+4ZSoJ+xSt/yzY9lJJ2npj5TyBXzQOenX0/nSwuKhjKftoPTsFSDpTtIVI3mkWNEZ3ZgqqoySScDH1PSvsH4M/wDBOnxH410eDVvF2pHw1b3Cbo7KNN1zt/vNnhf92uP/AGA/hjZfEL46xXOpwLPZaDaPqKxSDKvMGRIwR3ALlseqV+ra9fp+vtXyedZvVw9R0cPpbdnfhcOpLmZ8FeMv+CYccWlyP4Y8WyzXqruWHU4VCOf7u5cbT/tV8S+OvA+tfDjxPe6B4hsZNP1O1bY8Tg4K9nU/xKQMgjtX7n18cf8ABSX4Z2esfDHTfGUUKJqejXccEsqr8z28pKFT64coRnoC3rXDlOcV3WjRxD5oyNa+HShzRPkj4BftaeM/gTfQw21y2r+HNwEukXbEoq9zG3VW/Sv09+CP7QPhP486D9v8P3oF1GB9p02Yhbi3P+0O4PZhwa/FOt/wP49174b+JLXXfDmoy6ZqVs25JYm4ZR/Cw6Mp7g8GvezLJKOKXPRXLP8AA5cPipU3yy1R+728c45p3FfPH7LP7V2jfH7Q1s7po9M8XW0ebrTt3Eirw0kXqueo6ivoTzAfp61+Y1qNTD1HSqqzPejJTV4skooorIoKKTNG6gQtFFFAxDTc/lStXAfGn4taT8Ffh7qvijV2/d2q7YLfOGnmIwka/U8+wBPaqpwdSSjBXbE2oq7PKf2wv2obb4C+Ff7N0qSO48ZapG32SLORapkgzsO4BBAHdsdga/KDWNWvdf1S61HUbmW9vrqRpp7iZtzyO3Usff8AStj4ieP9Z+KPjLVPE2vXLXWpX8pdyT8qKBhUUfwqBgAexrna/Xcqy2ngaNmrye7/AMj52vWdWWm3YKKKK9y19DlR+sn7B/jq08Xfs86FZpKpvtFaXTrmIHlSrsy5+sbKc+pPoa+iR82MDrX4u/Af49eIvgD4pOqaK6z2dwqpe6dKT5U6Bjjj+FhwQR7jvX3f4f8A+CkXw1v9Mil1Wz1jTL1lw9sluJwp9mDDNfl2ZZPXp4iVSlFuL7HuUMRFwtN2PrLd+XHNfkb+2945s/Hf7ROvy2DpNa6bHHpiSIch2iH7w59nZl9+MV9EfEb9t7Xvi4X8H/BvQdRm1G//AHbanJHiSMN3VeiEf3mOPSus/Zu/YM0vwLNa+JPHpi17xFkSpYt89tbtnhmz/rGHXJ4zyKrL7ZTJ4jEfF0XX5irN13yx2PFv2Tf2H73x3c2fizx3bSWHhxGE0GmSDbJeY6bx1VD3B+97c19G/ty/FGy+E3wNn8Oaa0drqOvp/ZVpbRDbsgxiZlA6AKQo93GK+idd1rTvCug3mp6jcR2Om2UTTSzOQqRxqOG/Cvx2/aQ+Nl38ePidfa85ki0yIfZdNtn/AOWUCk7SR/ebLFvdvYV0YP2+eYv2lb4F9wqnLhqfKviP0f8A2ZPiBpX7RX7Pthb6xDDqVzFANJ1e0nG8PIqBd7D/AGk2tn1LY5FfFv7VP7GeqfB66uNf8Mxzat4PdtzAKXmsQOivjkp6N2/irlP2Q/j/ACfAn4lxPezMPC+qtHbanH1EYOTHMB/eVuvqGYV+t0b2euaYsimG80+6hVlOA6Sxsu4EdipBB9DU151sixjdLWm9uzFDlxdOz3PzD/4J0+OLTwp8dJ9LvZVij13T5LWFmOAZ1dXVQT3IVwPUkDvX6jbgy/lx9e1fFP7QX7BYuNTbxd8LJf7G1mGQXJ0sNtQurA7oW/hYHnHT5eOTUXw5/b6m8FQnw58XNA1HTtdsdsUt3DDl5Md2jOPm91OK5sfH+0qixOF1b3XU0ov2C9nP7z7cPy59hz7V8lf8FIPHlrofwUtvDfmq+oa9fxqIt3ziGM73YD2ZYh/wKoPF3/BSb4fWOkyS6Bpuq6velSscU8It04/vMScj2r4E+MHxe1/42eMZ/EXiCYNOyiKC3j4itogSQiDsNxJJ6nJrbKsoryxEa1aLil3Ir4iLhyxdziaKKK/TDxbGx4Q8Xat4F8RWWuaFeyafqlnJ5kVxEcEY42n1B7g9RxX65/st/tIad+0H4IjuCY7bxJYqsep2QYcNjAkUf3GIJHoePQn8dK7j4L/FzWfgr8QNO8UaPIxkgbZcW5bCXUJOGRvw5HocelfPZxlsMfSvFWmtn/mdmHrOlLXY/cXIx607jFcv8PPH2k/EzwfpfiTRbgT6dfxCVDnlf7yt6MpyCPUV02eDX5NKLg3GSs0fQJpq6E6daPM9qX61RaRtx/cZ565/+tWFSrCnbnGoylsaNFFFbARNIFOTxX5Uft9fHpvij8TpPDGl3Bk8OeG5HtfkbKTXZO2WQ+uxsID7N/er70/aw+Lx+DPwV1zXIJ1i1WZfsWnZ/wCfmQEKwHfaNzf8Ar8aXdpZPMdmaRmZmZjkknnr3weT6nmvteG8Cqk/rU1otF6nl4yq0uVDaKKkt7aW8mWG3ieediFWKNSzsScAAdyT6V+iyairs8Za7EY5498H2oPAJPY4I6YPpXuHw0/Y3+J/xM8qaDQn0jTmXd9r1T9yu3/ZU/Mx9sCvrL4Z/wDBNjwpoZiufGGrXHiG5Ubmt7YeRbhvT+8w+prxcTnGEwqtKV32Wp1Rws5q9rH526H4e1PxLfxWWlWFzqV3Idqw2sTOx9ztHA9zxX1t8E/+CdfiXxU1rqPjm5/4R3Tid50+Ih7p1/2j0T9TX3/4O+GPhb4e2S2vh3QrLSYVHS2gVWA9S3U11AAGcDORj8K+PxnENet7tFcqPRpYONP4tTivhj8HfCnwh0RdM8M6TBYRBVDzBd00pHdmPLH3rtHlEalyQAD8zH0pA4IBByDjHvnp/OviD9uD9rWTRbW98CeC7ljdy/6PquqW5JWDK5MKsON5GAec4OK8DD4evj63Knd9WdNScaMbJHm/7dX7Ux8f6pN4C8L3hPh2xlxf3cTfLeTg/wCr46opw3ox+gr47pdx3Eknndk+voD/AE9KSv1zBYOng6SpQ3W77nz9SpKq7sO+B0xjPc57H1xX3f8AsE/tUC1Ft8NPFl6FiyF0W8nboSf+PdmP1yn4jpjHwhSwSPbypJG7RyqdwdGwVYdCO4x2x0rLHYOnjaTpy36PsOjUdKV0fvX19wCd2ehJ6H2rz34tfAPwZ8ZtMa18R6VHPMF2w3sahLiH/dcc9uleE/sX/tZf8LM0u18IeKpzH4mt4ytpezfKt+iYzgngyqGBI7jnivrjd14PBx/h+dfk1WnXwFdwbs12PfjKNaF2j8v/AI0f8E+/GfgSSfUfCZ/4SvR8MViQBbqND/eU8N/vDH0r5d1TSb3Rbt7XULSexuU5aG5jMbj/AIC2DX7xY7e+7PvXH+PPg/4O+JFm0PiPw/ZakHGfNkhUOD7N94V9Hg+I6tP3a6ujjqYNP4T8QgwLY/PPGKMgng5Nfop8S/8AgmhoWp+Zc+C9bn0iU/dtL9fOhH0b7w/PFfJfxK/ZO+JvwvMkuo+Hpr6yjO77Zpo+0Jj0O0bgfwr67C5vhMQrQlZ9mcE8POmrtHkFFLLG8LukisjoSGVhgqR2PpSV7SakrrY5j7N/4J0fHp/CvjCb4d6tdbNI1pjJpzO3yw3YHKL6B1xx6qvqa/S8MPwr8DdL1S50TVLXULKd7a8tZVmimjOGV1bKEehBCnPtX7afAz4m23xe+Ffh7xXb7Q99bqbiJT/qp1O2VPwZW+owe9fmfEWBVGssRBe7Lf1PbwdVyjyy3O/4qPyx3UE/Wpe3TFJXx7ipdD0dh9FJmms4VTVDPzS/4KbfEttY+IWg+CreYG20a1F5cqrZAuJvuqw9VRVI9pDXxfXefHjxy3xI+M3jPxIs32iG91KYQSDobeM7IR+EaoPrmuDr9nyvD/VsLCHW136nzFabqTk2FdP8NfiFqfwr8YWPiPSFt5L21J2LdRLIhDDawIP+z0I5B5FcxRXoVIKpHklszKL5dj708K/8FPjHbRx+IfBgkmHymTTrnauPXawNd7a/8FKfAdzHg6FrAuSwVYVRWLE+4/wr8zfT1JAA9z0/lX3J+wN+y4muSwfEvxPab7KB2Gj2Uq/61wcGdgeqgghR3IJ6Ba+PzHLMvwdJ1pRs3tZnpUa1Wb5UffHhrWH8ReH9O1NrOewe7t1uDbXIxLDuXcEb3x1FaTEJ1OOcUilQB7HuOh6H8hXx3+2Z+2J/wrm3ufBfg+4VvE8yMLu+jIK2Cnqq/wDTRu393r1xXw2Fw1TGVvZ0kenOapwu2dp8Yvi5rfxE8TS/Cz4U3AfXHcxa14gUbodJhIO7DdDLkkADoc9+Rt337I/g+b4GXXw8jgVmlVrj+1pV3XDXpGftDN1LFj0/u5FfGf7Ef7TE/wAPPHFr4T1eKGXRPEF7h77YBPFcSFQju/VlyFBz061+oQ57eteljqdbLakaMFZLW/dmFGUa0bvc/CPxH4ev/CviHUdE1OA2+oWFw9tPEf4XVip/A4yD3BBrOr6M/b88PQ6D+0prstuAq6ja2966j++0ao35mIn6mvnOv0/B13icPCpbdHiVIqM2grp/hr4Cv/id4+0Lwtpwxd6ldLAshXPlKWLOx9lVST9K5ivrX/gmv4ei1T446pqc6Iw03R5Xiz1WSSWNNw/4CZR7ZFY5hW+rYWdWO6HRjzTUT7L8Tfsp+E9S+FOm+E9Ii/sa90ZfM0nVoBtuYLkAHzmYcsWYAsO4/Cs/4GfHLVW16X4a/EpF0zx7YDEVwflg1WIDiWNjwWI5IH8+K98dhGhdjtVeST0Ffk1+1T+1Bf8Axe+Ikb6N5NjpWg3bDSbyBcXDMhwZfM6gMedvQD3zX5vgaFXM3KlLXrfqn/wT2qso0EmvuP1lDAjPvj/D86574heMB8P/AAbq3iA6ddaqunwG5a0slDSyqD8xUH+6PmPsD1r5/wD2Pf2t7b40aXD4c1+ZLbxlZxEMScC/Verr/tAfeX15FfT8kKTKUYK+eCrcjjjGP88GvKr0J4Wt7KtHU3jNVYXifIV5/wAFLPAMUSm30TVp2JwwIVADnGK888Xf8FOrq6tWi8PeDY7d2GC+pXHmY98KACfY8Vx37dH7Lq/DHW/+E28NWmzw3qE227gjX5bOdm447IxOB6En1r5FJABPXHWvvsBlmX4ilGtBXtvdnlVq1WD5ZG34z8WX3jrxTqOvamIlvr+VpZvs0YjQH0VRwKxaKK+uhFQjyx2POCvv3/gl/wDE1mXxV4BnkJKbdYsoyeinbHMB6DHkED1LGvgKvZ/2OPHDeAP2jvBV2zuLe9vDpc6j+LzwYhn2DtG2O2yvIzjDrEYOSe6V16nRhqnJVu9j9maKbu4B9adX48fSje2K4z4weJZPBvwp8Y67Bj7Rpuj3d3Fk/wAccLsv6gV2VeF/tsa1L4f/AGYfHdzCMvLbRWZ/3Z54oW/8ddq3w8faV4Q7tL8TOcuWLZ+O3fknrx6Y9KKKK/coqysfLvcKKKBzn8vx9KrYm56v+zJ8E7j46fFbTtCKuuj2/wDpeqTL/DApB257M+Ao9NxPav2K0fR7XQtMtdOsbeO2sbaNIoYI12qiKMKAPYAAfSvmz/gn78JV8A/BeHX7mILqviVhfM5GGW3AIhX6Ebm/7aGvSf2jvjxpvwE+HtzrVwUm1WYNDp1izfNNKRkHH9xQQT6ZHrX5Zm2JqZljPZU9UtEl37nu4eCo0+eR5v8AtkftVQ/BXQH0DQZ45vGGoRHZg7vscJ4ErDsx5Cjru59M/lte3k+pXU11dzyXNzM5kkllYszsepYnkmtHxZ4s1Txx4ivtd1u7e91O+laeeZzyzHjC+gHYdAMelZFfc5Zl0MDSSteT3Z5das6s/LsPgme1mimhdo3jbcjqeVbJII+hxX7q+FtYGt+F9H1InH2y0hufrujB/mRX4d+FfD9z4t8T6ToVkF+2aleRWURxwGkZUXPpywz6V+pX7UHx5079nH4SQaJpl2j+KJrFbHTYEILwgIqmZh2VQCRnqeB0OPC4gpvEVaNGCvLU6sJLkUnLRHwf+2d42h8eftFeK7u1mE1lZSRadE6HIPlIqt+HmFmrxGllkeaVpHdnkZmYuxyWLHJz6nPekr67DUlh6MaS2SsvU8+UnOUn1Cvpb/gnz40t/CP7Q1tbXUpjTXNPm0tST8olLJKmfcmHaPd8V801b0nVrvQ9Ws9SsZmtryzmSeGZDgrIrB1b8GH6VljMN9Zw86V9y6UnTnGTP2j+P2vTeGvgj471K2l8q6t9Fu3hfushjcIR77sAV+KJzyPXnnsMdB9TX6y+Afijpv7W/wCzrrum29zDa+IbzSZ9Pv7TIzBcNGyq+087GYgg9hx1r8n7u1l0+5mt50aKeF2jkjYfMrL94H3HevmOHafsXVozVpI7cZLmcZLYs6Drl/4Z1e01XSrqWw1G0lE1vcQNteNx3B/z/Ov1m/ZQ/aasv2gPCflXTx2ni3T1Vb6zHAfBx5yDurHg+h+or8i66f4bfEXWvhX4y03xLoNy1tfWMgYLn5JVxhkYd1YcGvYzbLIY2ldfEtn/AJmGHrujK72P2s8YeEtM8deGNS0DWLZbvTb+FoZ4XHZuMj3HBB7Fc1+Mnxq+FeofBn4kax4Wvy0n2SXMFywwJ4CQySfkdp/2gR2r9evgv8XNI+NfgKw8SaRIv70YuLYtl7acLh42H1OR6jmvnD/gpF8I08QeANP8d2cI/tHRZBBdMq8vayNgZ9drkfg7V8ZkuKng8UqFTZ6NeZ6GKgqtP2kT83KKKK/UDxAqzpWo3Gi6lZ39nK0N3azR3EUg6rIpDBh/wICq1FRUinBxeo1ufvlpeoxalptpdxMGiuIllRh0KsuQR+FXq84/Z4uWvPgL8OZ3Znkbw7p+5m5JYWyBj+ea9F3V+FVI8s3HsfVR1SYV88/t7/8AJqnjX62P/pdBX0NmvDf21tFk1/8AZf8AHdtE2147WK7zjoIZ4pj+kZrfBNLE0n5r8yKnwSPxzooor9wWp8uFbHg7w/J4t8W6JoUTFJNTvobJWAyQ0koUn68isevXf2SbOK//AGkPAEUyh0XUlmHs6ozqfzArlxdR06E6i6K5VON5pM/XgzaX4G8KhpHj0/R9KtBlm+VIIo0OD9AqgY9q/IL9pT46Xvx6+JV7rUjSRaPAzQaXaN/ywhB+8R/eZvmPoTjsK+vf+Cj/AMbZfD/huw+Hemz7LrVl+1aiVbDC2U4VD6BnBz7IR3r86q+U4fwKjGWKqK7e3oejjKn/AC7iFFFFfX1pOFObjukefTSnNJ9T2vw58A/iF4T8Q6brWmPYQajp9xHc20puMhZFYMCRt56CpvFnwR+JnjjxDd63rl5a6jqV0xeWeW7JJOdwA44XPAUcCvqGiv47r+KOdxrt8sLx0TsfvVPgvLZU1dy+8+R/+GY/Gv8AcsP/AAJ/+xrhvHHgTVPh9q0WnasIRcyQidfJfeu0s6jnA5yrV9418q/tWf8AJRNP/wCwXH/6Onr77gnj3Nc/zRYPF8vJZvRa3PmuIuGsFleB9vRvfzPIdI0yfW9WstOtgpubuaOCLecLudgq5PYZIr1D/hmPxr/csP8AwJ/+xrhvhv8A8lE8L/8AYUtP/Ry19417PiBxlmXDeJo08GlaSu7rqedwtkGEzelUqV76dj5p8A/Cf4qfDHxJDrnhu+tdN1GEjDpdEq6/xKykYIbuDWHqX7OHjvVL+5vbk2EtzcStNLIbn7zs25j93ua+sqK/IY+Keexk5xjC73dj7h8FZbKNm5fefB3jjwJqnw+1aLTtWEIuZIVnXyX3rtLOo5wOcq36Vz1e0ftWf8lE0/8A7Bcf/o6evF6/qvhnMKubZXQxlb45q7torn4vm+Fp4HHVMPS2Xc96/Y//AGhJ/gX8R4EvZyPC2rMsGpRnJWInhJsf3lbgnuuR6Y/Uzx/4WtPiR8P9b0GVlltNX0+W2Ei4YYeM7WB+u1gfUCvw45yecA9h0wR0PrzX6gf8E+/jZL8RPhjN4X1KbzNZ8N7IVdmyZbVs+W3PJKsGUnthfWvNz7AqEli6Ss1v69yMLV5l7OR+YdxA9rcSQTI0UsbFXRhgqwOCD9DTK6/4wWy2nxd8bwxqEjj12+jUf7P2hwAPoMVyFfZ0Jc9JSPLlo9QooorSWwz9sP2Zs/8ADPPw5/7AFl/6JSvT685/Z7tXsfgP8OoJEaORPD1gGRhghvsyZB/E16Ltr8MxD5qs2u7PqYK0UHoa474ueGpfGnwu8X6FAF8/VNIu7OMsMgNJC6KfzYGuw570jL8p71lGTjJNDl70T8A8EdvXn6d6K7/4+eBz8OfjR4w8OiFbeGz1KY28S9Ft5GMkX5oyn8a4Cv3TD1I1qUZR6q6PlZJxdmFel/AW41Twf8YPBHiE6defYYNUtpZZvs7bDEzKGYHHTaTXmlfePw45+Hnhfr/yCbUHn/pkn9OfrX5vxxxPLhvC05RpqandNN20PreHMmjnFaSc3G3kfOH7TGpeIPiR8dPGGstpl+9sb6S1tiIHYCCE+VGVOPulVDfVie9eY/8ACK63/wBAfUP/AAFf/Cvv8HkscksGz79B+vJo49K/IaPi9Wo040YYRWX94+8nwFSlLm+sP7j89r7Sb3TPL+2WdxaeZnZ58TJux1xuA9R+dVa+if2u8j/hFMf9Pf6+R/L+tfO1fvWQ5zLPsljjqkFFyUrpO/Vn5nmeAWWZg8KnzWa12P0Sooor+BMR/Hn6s/p2l/Dj6BXyr+1Z/wAlE0//ALBcf/o6evqqvlX9qz/komn/APYLj/8AR09fq/hb/wAj6Poz4fjT/kWP1R5x8N/+SieF/wDsKWn/AKOWvvGvg74b/wDJRPC//YUtP/Ry19419P4wf77h/Rnk8B/7tV9Qooor+eT9SPlX9qz/AJKJp/8A2C4//R09ePWWn3WpTGK0tprqVVLMkEZchR3IGeOR+dew/tWf8lE0/wD7Bcf/AKOnpP2Uv+Sh6gPTSnPTriaEY/L+df23k2Zzyfg6ljVBS5IXSeh/O+YYNZhn8sNJ2u9zyz/hFdb/AOgPqH/gK/8AhXuP7GOvaz8Mfj3ol3c2N9aaXfJNY3rPbuE8tlJUnjtIqH8D619HZH90UDg8Egg9sZPvmvyvEeLtbE0nRlhFZ/3j7KPAVKDusQ/uPhbxhZa34q8Wa3rTaJqCPqN9PeFfsr/KZHZz29xXK1+ifHpX52V+s8D8YS4pjVhOkoeytt13PiuIsgjkvsuSo5c19wq3pGl3OuatZ6bZxmW8u50t4Y+7OzBVH4lgKqV7Z+xp4FPj39pDwXbNGzWun3R1SZlH3Ftw0iFvYyLGv/Aq/SsVWWHw9SpLoro+NpLnnyn7DaXp8em6dbWkICxW8SRIo4ACqAB+QFXqRelLX4e/ed2fVLYKKKKBn5qf8FNvhmdH8eeH/GtvEFttZtjYXTonHnwglSx9WjbaB6RGviqv2e/am+EY+NPwX17QIY1k1NUF3p5b+G4jO5RntuBZCfRzX4xyxPBI6So0bxnaysMFW6YI9cjFfqHD2K9vhvZN6x0+R4WLp8suboNr7x+G/wDyTvwx/wBgu1/9EpXwdX3j8N/+Sd+GP+wXa/8AolK/JPGD/csP6s/ReA/95q+h0NFFFfyej9qR87/tef8AMp/9vX/tCvnWvor9rz/mU/8At6/9oV861/b/AAB/ySlL0n+Z/OnE3/I6n6r9D9EqKKK/inE/x5+rP6Hpfw4+gV8q/tWf8lE0/wD7Bcf/AKOnr6qr5V/as/5KJp//AGC4/wD0dPX6v4W/8j6Poz4fjT/kWP1R5x8N/wDkonhf/sKWn/o5a+8a+Dvhv/yUTwv/ANhS0/8ARy19419P4wf79h/Rnk8B/wC7VfUKKKK/nk/U0fKv7Vn/ACUTT/8AsFx/+jp6P2U/+Siah/2C5P8A0dBR+1Z/yUTT/wDsFx/+jp6P2U/+Siah/wBguT/0dBX9f/8ANv8A/uH+p+Df81R/28fVVFFFfyAfvAV+dtfolX521/TPg1r9b/7d/U/IPED/AJcfP9Ar9A/+CYPwzMNt4p8f3UODMV0mxcjnYAkk7D1DN5PPYowr4H0fSLvX9Vs9NsIGur67mSCGFBlmdmCqoHuWX86/bb4K/DO3+EPwx8PeE7Xaw062VZpVGPNnJ3SP/wACcsfoQO1ftnEmLVPDxoJ6v8j8vwVK8uc7+im7qNwr80PdHUUUUARFPpjt/Wvyt/b8+AbfDX4mHxZpltt8P+I5WmYRj5YLzcrSKT0AY/OP+BDtX6qNmuF+MHwp0v4zfD/VfC+roDBdx/uZcZaCUZKSqfUHn3GR3NenluNlgcQqi2e5z16SqQsfh5zk8ZwcfjX3j8N/+Sd+GP8AsF2v/olK+NfiZ8OtZ+FHjbVPDGuWzQX9g4XcFwsqH7sqn+JW7H+vFfZXw3/5J34Y/wCwXa/+iUr5vxdqRqZfhqkXdN6fNH2PAcX9aqrsjoaKKK/lU/aUfO/7Xn/Mp/8Ab1/7Qr51r6K/a8/5lP8A7ev/AGhXzrX9v8Af8kpS9J/mfzpxN/yOp+q/Q/RKiiiv4pxP8efqz+h6X8OPoFfKv7Vn/JRNP/7Bcf8A6Onr6qr5V/as/wCSiaf/ANguP/0dPX6v4W/8j6Poz4fjT/kWP1R5x8N/+SieF/8AsKWn/o5a+8a+Dvhv/wAlE8L/APYUtP8A0ctfeNfT+MH+/Yf0Z5PAf+7VfUKKKK/nk/U0fKv7Vn/JRNP/AOwXH/6Ono/ZT/5KJqH/AGC5P/R0FH7Vn/JRNP8A+wXH/wCjp6P2U/8Akomof9guT/0dBX9f/wDNv/8AuH+p+Df81R/28fVVFFFfyAfvAV+dvOCfTr7V+iVfFfwP+D+s/HH4hWHhrSUZEkYSXV5t3La24bLSN74IAHckCv6U8IKkcPDGTm7Jcr/M/IuPYuTw6Xn+h9L/APBOT4CHxJ4quPiPrFtnTdJZoNMEi8SXJzmQf9c1OAfV/Va/Sj8K5vwH4F0z4c+EdL8OaJbra6bp0CwwovUgDlm9WJyxPck10navtswxcsbXlVe3RHwlGmqcbCM2B1quZocnMqA+mRU7Lu461SbS42YnDc+5rx6ilpyo6Ycv2nY0qKKK6CApD0paRulAHzp+17+y7aftAeEPtWnCO28YaYrNY3LcLMp5aFz/AHT2PY/jXg/g7SrzQfCOh6ZqNu9pf2tjBBNBIMMkiRqrKffINff3lncSMdMCvLvin8II/FyvqOnCODVQPnyMLMB2bHf0NfJ8V4PE5rl8aNJ3dN3SPpeHsZRy/FOVXRSVmz5ooqa8s59Pu5rW5heC4iO143GGBqLBwSeADj8a/nSpTnTk4zVmtz9qp1I1I80HdHzt+15/zKf/AG9f+0K+da+iv2vP+ZT/AO3r/wBoV861/bfAN3wpSt2l+Z/O/E7/AOFqd+6/Q/RKiiiv4pxP8efqz+h6X8OPoFfKv7Vn/JRNP/7Bcf8A6Onr6qr5V/as/wCSiaf/ANguP/0dPX6v4W/8j6Poz4fjT/kWP1R5x8N/+SieF/8AsKWn/o5a+8a+Dvhv/wAlE8L/APYUtP8A0ctfeNfT+MH++4f0Z5PAf+7VfUKKKK/nk/Uz5V/as/5KJp//AGC4/wD0dPR+yn/yUTUP+wXJ/wCjoKP2rP8Akomn/wDYLj/9HT0fsp/8lE1D/sFyf+joK/r5Nf8AEP150/1PwZ6cT6/zH1VRQPmIA5Jq5pOk3et6hFZWMLXFzIeI0HIHqfQe9fyNSozrzVKmrt9EfulSpClBzm7JdSKxsbjUryG1tYXnuZThIkGWJ7V71+zH+znpn7PvgeOyiWO68QXirLqV+BzJJj7insi5wB9T3ro/hh8KbfwTZ/aroJcatKP3koGVQH+FfQep/pXo3b3r+heF8rrZPhJQqS1nZtdrbI/Gc+zOGZV0qa92Oz9SSiiivsD5cb3FR5X+8B7Yp9QGFWJOevPU1MpWHEtUUUVQgooooAKQ9KWigDhPH3wx03x1aEyKLfUFGI7pFw30PqP8ivnHxl8P9X8E3hS8gLW+7bFdxDKEep9D7V9jbeOgFVLzS7fUIHhuYknhcYZHGQR9K+OzjhvDZonNLlqdGv1PpMszzEZf7id4dmfkv+12RnwmM9rr8f8AUZH4Yr50yM4ByR1r9Vf2jP2H9P8AjBZ202h6q2iahZmQwwyrvt237MgjqMbBgDivgT4nfsr/ABK+FM0rav4duLmyRsi/sF86Jh7leR+IFfq/CPsstyKOArTXtIJ/O7Pmc6rPG5l9apR0dt/kfXNFH8XQ5o9fbt3NfxRiU1Xnfuz+j6Mk6cbdgr5V/as/5KJp/wD2C4//AEdPX1Vn2I+tfKv7Vn/JRNP/AOwXH/6Onr9V8Lf+R9H0bPieM/8AkWN+aPOPhv8A8lE8L/8AYUtP/Ry19418HfDcH/hYnhfjn+07U49vOQ195YIr6jxg/wB9w/pc8fgNf7NV9RKKPT/a6e9Az3BH1r+eoxlJ2R+pNqKuz5U/asP/ABcWw740yMH6+dPR+ymR/wALE1Dn/mFyfl50BzXrvxF/Zb8e/HL4i6fLoemi20mOwSGXUbw+XEjCSRyFB5ZsMvbHvX0v+z7+wt4Z+Dsn9p6reSeItekh8qV2Gy3UEqSqp3GV6tk1/XuGnSr8H08u5rTlG1uq9T8BxFT6vn0sXa6T0MLwT8NNW8azqbaI29juy93KuEHso7n6V9JeCfh3pXgazMdnF5k7AeZcycu59z2Ht0rpoLKK0iWOGNYkUYCoMAD0AqQJhTx39a+Rynh7C5WlJK8+rZ3ZnnWIzFqMnaK2S/Umooor6o+eCiiigBgHHvUG/HAC492qxzxUPlj+7U2uyeZxLFFFFUUFFFFABRRRQAUUUUANxwaryW6zI0ciK8bDBVlBBHuD1q1TT1qbagcPrnwf8M68zvNp6RSu25nhyjE+5FcNqn7NVs4Y2GqyRsWyEuFDoB+HNe4bfwppQ57142JyXL8ZrWpJ/I9WhmmNw38Oq0fNl9+zrr1uv+jXNpdn6lP55rwD46fsO/Ez4heLbTUtJi0k20Vilu3n3uxtwkkY8bTxhlr9EwvtikZT1AzTyfKsPkeLWMwatNK2u2pWOzXF5hR9hiJXR+Y3gX/gnf8AFLSvFGmanfyaNBDY3lvc7EuzIXCOrFR8o28Cvqqx/Zz1ybP2m8trbH3eC/8ALFfSO38aGU12Z5hafENWNXGq7joraHPl+OxGWQdPDSsmeLaX+zZYxeW1/qU1wwOXSIBVP0PUV3fh/wCFfhvw4qm302J5l4Esw3v+ZrrVXHSlK/jXHhsnwWEV6VNL8S6+ZYvEfxKjf4EENqsIAQBVXgKBwB6VPSgfL70nPevYUVFJLZHmtuW+4+iiiqAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q==" alt="Logo ECAM">
+      <h1>ECAM <span class="accent">FinInc</span></h1>
+      <p>Portail des associé-e-s</p>
+      <div class="login-motto" aria-label="Épargner, S’entraider, Progresser">
+        <span class="motto-word">Épargner</span>
+        <span class="motto-word">S’entraider</span>
+        <span class="motto-word">Progresser</span>
+      </div>
+    </div>
+    <form id="loginForm" autocomplete="on">
+      <div id="ecamAccountStep">
+        <div class="field">
+          <label for="account">Numéro de compte</label>
+          <input id="account" autocomplete="username" required placeholder="007-… ou 009-…">
+        </div>
+        <button id="ecamContinueBtn" class="btn full" type="submit">Continuer</button>
+      </div>
+      <div id="ecamPinStep" class="hidden">
+        <div class="ecam-welcome-choice" aria-live="polite">
+          <strong id="ecamWelcomeName">Bienvenue dans votre mutuelle</strong>
+          <span id="ecamSelectedAccount"></span>
+        </div>
+        <div class="field">
+          <label for="pin">Votre PIN à 6 chiffres</label>
+          <div class="pin-field">
+            <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="current-password" placeholder="••••••">
+            <button id="togglePin" class="pin-toggle" type="button" aria-label="Afficher le PIN" aria-pressed="false" title="Afficher le PIN">
+              <svg class="pin-eye eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+              <svg class="pin-eye eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.2A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a14.7 14.7 0 0 1-3.1 3.7"/><path d="M6.2 6.2C3.8 8 2.5 12 2.5 12s3.5 6 9.5 6c1.4 0 2.7-.3 3.8-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+            </button>
+          </div>
+        </div>
+        <button id="ecamAccessBtn" class="btn full" type="submit">Ouvrir mon compte</button>
+        <button id="ecamChangeAccount" class="btn out full" type="button" style="margin-top:10px">Changer de compte</button>
+      </div>
+      <div id="loginMsg" class="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+<div class="app hidden" id="portal">
+<header class="top">
+  <div class="brand"><div class="mark"><img src="data:image/jpeg;base64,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" alt="Logo ECAM"></div><div><h1>ECAM <span class="accent">FinInc</span></h1><p id="memberLine">Entraide des cadres pour un avenir meilleur</p></div></div>
+  <div class="top-actions"><button class="icon-btn" id="bell" type="button" aria-label="Notifications"><svg class="ico"><use href="#i-bell"/></svg><span class="dot">2</span></button><button class="logout-btn" id="logoutBtn" type="button" aria-label="Se déconnecter" title="Se déconnecter"><svg class="ico"><use href="#i-logout"/></svg></button></div>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<section class="page on" data-page="home">
+  <div id="welcomeCard" class="card welcome" style="min-height:168px;padding:20px 18px !important;position:relative;overflow:hidden">
+    <div class="sm welcome-intro" style="margin:0 0 6px">Bienvenue</div>
+    <h3 id="welcomeName">Votre mutuelle, en toute transparence.</h3><div class="sm" id="welcomeAccount"></div>
+    <div class="actions"><button class="btn" type="button" data-go-btn="summary">Voir mon résumé</button><button id="homeProofBtn" class="btn out" type="button" data-go-btn="plus" data-open-proof="1">Envoyer une preuve</button></div>
+  </div>
+  <div id="ecamCircCards" aria-live="polite" aria-label="Cartes de circonstance ECAM"></div>
+  <div class="card"><div class="row"><div class="ic ir"><svg class="ico"><use href="#i-gift"/></svg></div><div><div class="ttl">Anniversaire du jour</div><div class="sm" id="birthdayToday">Chargement…</div><button id="birthdayRefreshBtn" class="btn out" type="button" style="margin-top:10px;padding:7px 12px;font-size:12px">Actualiser les cartes</button></div></div></div>
+  <div class="card"><div class="row"><div class="ic ig"><svg class="ico"><use href="#i-book"/></svg></div><div><div class="ttl">Blog ECAM</div><div class="sm" id="ecamNews">Chargement…</div></div></div><div class="actions"><a class="btn out" href="https://ecamhaiti.blogspot.com/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">Lire le blog</a></div></div>
+  <div id="meetingCard" class="card"><div class="row"><div class="ic ib"><svg class="ico"><use href="#i-cal"/></svg></div><div><div id="meetingTitle" class="ttl">Prochaine assemblée</div><div id="meetingDescription" class="sm">Les assemblées MIDEM se tiennent chaque premier dimanche du mois.</div><div id="nextMeetingDate" class="ttl" style="margin-top:6px"></div><div id="meetingTime" class="sm" style="margin-top:3px"></div></div></div><div class="actions"><a id="meetingMoreNumbers" class="btn out" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:none;place-items:center">Plus de numéros</a><a id="meetMidem" class="btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;display:inline-grid;place-items:center">Participer</a></div></div>
+  <div id="cefCard" class="card"><div class="row"><div class="ic io"><svg class="ico"><use href="#i-vote"/></svg></div><div><div class="ttl">ÉLECTIONS &amp; FORMATIONS</div><div id="cefStatus" class="sm">Aucune activité en cours</div><div id="cefDescription" class="sm">Les sondages, élections et formations publiés par la CEF apparaîtront ici.</div></div></div><div id="cefActivities" class="list" style="margin-top:12px"></div></div>
+</section>
+
+<!-- RÉSUMÉ -->
+<section class="page" data-page="summary">
+  <div class="head"><h2>Résumé</h2><p>Vos avoirs dans la mutuelle</p></div>
+  <div class="hero">
+    <small>Capital actuel</small>
+    <div class="big"><span id="mCapitalHero" style="font-size:34px;font-weight:800;margin:0">0,00</span><span id="currencyHero">HTG</span></div>
+    <span class="tag"><svg class="ico" style="width:15px;height:15px"><use href="#i-pct"/></svg>Intérêts gagnés cumulés à date : <b id="mInteretHero">0,00 HTG</b></span>
+  </div>
+  <div class="list">
+    <div class="li"><div class="ic ib"><svg class="ico"><use href="#i-in"/></svg></div><div class="lab"><b>Dépôts cumulés</b><span>Transactions validées</span></div><div class="val" id="mDepot">0,00 HTG</div></div>
+    <div class="li"><div class="ic ig"><svg class="ico"><use href="#i-wallet"/></svg></div><div class="lab"><b>Cotisations / Épargne du cycle</b><span>Cotisations enregistrées depuis le début du cycle</span></div><div class="val" id="mCotisation">0,00 HTG</div></div>
+    <div class="li"><div class="ic ir"><svg class="ico"><use href="#i-heart"/></svg></div><div class="lab"><b>Solidarité</b><span>Fonds de solidarité</span></div><div class="val" id="mSolidarite">0,00 HTG</div></div>
+    <div id="investRow" class="li"><div class="ic ib"><svg class="ico"><use href="#i-trend"/></svg></div><div class="lab"><b>Investissement</b><span>Montants enregistrés</span></div><div class="val" id="mInvestissement">0,00 HTG</div></div>
+    <div class="li"><div class="ic io"><svg class="ico"><use href="#i-swap"/></svg></div><div class="lab"><b>Remboursements V2</b><span>Paiements détaillés disponibles</span></div><div class="val" id="mRemboursement">0,00 HTG</div></div>
+  </div>
+  <div class="sec">Activité du cycle</div>
+  <div class="two">
+    <div class="card" style="margin:0"><div class="sm" style="margin:0">Transactions disponibles</div><div class="ttl" style="font-size:24px;margin-top:4px" id="mNbMouvements">0</div><div class="sm">Lignes visibles</div></div>
+    <div class="card" style="margin:0"><div class="sm" style="margin:0">Transactions du cycle</div><div class="ttl" style="font-size:24px;margin-top:4px" id="mNbCycle">0</div><div class="sm">Enregistrées pour le cycle sélectionné</div></div>
+  </div>
+  <div id="primeCard" class="prime"><div class="ic io" style="background:transparent"><svg class="ico"><use href="#i-gift"/></svg></div><div><b>Prime : <span id="primeAmount">0,00 HTG</span> — <span id="primeStatus">À capitaliser en fin de cycle</span></b><p id="primeDescription">Cette prime est présentée à titre indicatif. Elle n’est pas encore incluse dans votre capital actuel. Elle sera intégrée à vos avoirs lors de la clôture du cycle, conformément aux règles de la mutuelle.</p></div></div><div id="miseNiveauBox" class="notice hidden"><b>Mise à niveau — historique</b><br>Montant versé : <span id="miseNiveauVerse">0,00 HTG</span></div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="page" data-page="transactions">
+  <div class="head"><h2>Transactions</h2><p>Mon relevé MIDEM</p></div>
+  <div class="card">
+    <div class="field"><label for="cycle">Cycle du relevé</label><select id="cycle"></select></div>
+    <button class="btn full" type="button" id="pdf">Télécharger mon relevé PDF</button>
+    <div class="notice" id="pdfMsg">Le relevé est généré sans graphiques à partir d’une copie temporaire. Les données du relevé ne sont pas modifiées.</div>
+  </div>
+  <div class="sec">Historique des transactions</div><div class="sm" style="margin:-4px 0 8px">Lecture Supabase</div>
+  <div class="table"><table><thead><tr><th>Période</th><th>Dépôt</th><th>Cotisation</th><th>Solidarité</th><th>Investissement</th><th>Remboursement</th><th>Intérêt</th><th>Capital</th><th>Note</th></tr></thead>
+  <tbody id="movements"></tbody></table></div>
+  <div class="sec">Progression par cycle</div><div class="sm">Vue synthétique</div><div class="table" style="margin-top:8px"><table><thead><tr><th>Cycle</th><th>Dépôt</th><th>Cotisation</th><th>Solidarité</th><th>Remboursement</th><th>Amende</th><th>Investissement</th></tr></thead><tbody id="cycles"></tbody></table></div>
+</section>
+
+<!-- PRÊTS -->
+<section class="page" data-page="loans">
+  <div class="head"><h2>Prêts</h2><p>Mes prêts</p></div>
+  <div id="loans"></div>
+</section>
+
+<!-- PLUS -->
+<section class="page" data-page="plus">
+  <div id="plusRoot">
+    <div class="head"><h2>Plus</h2><p>Documents et preuves de paiement</p></div>
+    <div class="plus-grid" id="plusMenu">
+      <button id="documentsPlusCard" class="plus-card" data-open="documents" type="button"><div class="ic ib"><svg class="ico"><use href="#i-doc"/></svg></div><div class="ttl">Documents</div><div class="sm">Rapports, formulaires et règlements internes de MIDEM.</div></button>
+      <button id="proofPlusCard" class="plus-card" data-open="proofs" type="button"><div class="ic io"><svg class="ico"><use href="#i-receipt"/></svg></div><div class="ttl">Preuves de paiement</div><div class="sm">Envoyer et consulter vos preuves.</div></button>
+    </div>
+  </div>
+
+  <div class="subpage" data-sub="documents">
+    <button class="back" type="button"><svg class="ico" style="width:18px;height:18px"><use href="#i-back"/></svg>Retour</button>
+    <div class="head"><h2>Documents MIDEM</h2><p>Accès rapide aux Rapports, Formulaires et Règlements internes de MIDEM</p></div>
+    <a class="doc" href="https://drive.google.com/drive/folders/1zNMhwgoYzpDYelP83gH34MobJg5Ui8MX?usp=drive_link" target="_blank" rel="noopener"><div class="ic ig"><svg class="ico"><use href="#i-chart"/></svg></div><div><div class="ttl">Rapports</div><div class="sm">Ouvrir le dossier Google Drive des rapports MIDEM.</div></div><svg class="ico chev"><use href="#i-next"/></svg></a>
+    <a class="doc" href="https://drive.google.com/drive/folders/1Jx5TxLm96CeYdVH3sGjm4noS9d5wA6r0?usp=drive_link" target="_blank" rel="noopener"><div class="ic ib"><svg class="ico"><use href="#i-doc"/></svg></div><div><div class="ttl">Formulaires</div><div class="sm">Ouvrir le dossier Google Drive des formulaires MIDEM.</div></div><svg class="ico chev"><use href="#i-next"/></svg></a>
+        <a class="doc" href="https://docs.google.com/forms/d/e/1FAIpQLScuAeHetKeMvDSFfuF_rEwOWUE_IFzYKU_SfWR0oSeORaIRsw/viewform?usp=header" target="_blank" rel="noopener"><div class="ic ib"><svg class="ico"><use href="#i-coin"/></svg></div><div><div class="ttl">Formulaire de sollicitation de prêt</div><div class="sm">Remplir une demande de prêt MIDEM.</div></div><svg class="ico chev"><use href="#i-next"/></svg></a>
+<a class="doc" href="https://drive.google.com/file/d/1gAy-yMvBPamWZrMFKlvhjM-VkHvAMvHT/view?usp=sharing" target="_blank" rel="noopener"><div class="ic io"><svg class="ico"><use href="#i-shield"/></svg></div><div><div class="ttl">Règlements internes</div><div class="sm">Consulter les règlements internes officiels de MIDEM.</div></div><svg class="ico chev"><use href="#i-next"/></svg></a>
+  </div>
+
+  <div class="subpage" data-sub="proofs">
+    <button class="back" type="button"><svg class="ico" style="width:18px;height:18px"><use href="#i-back"/></svg>Retour</button>
+    <div class="head"><h2>Envoyer une preuve de paiement</h2><p>Choisissez le mois auquel le paiement doit être comptabilisé, même si la date réelle du dépôt est différente.</p></div>
+    <div class="card">
+      <form id="proofForm" novalidate><div class="two"><div class="field"><label id="proofTotalLabel" for="proofTotal">Total déposé (HTG)</label><input id="proofTotal" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div><div class="field"><label for="proofMonth">Mois auquel ce paiement doit être affecté</label><div class="two proof-period-controls"><select id="proofMonth" required aria-label="Mois d’affectation"><option value="">Mois…</option><option value="01">Janvier</option><option value="02">Février</option><option value="03">Mars</option><option value="04">Avril</option><option value="05">Mai</option><option value="06">Juin</option><option value="07">Juillet</option><option value="08">Août</option><option value="09">Septembre</option><option value="10">Octobre</option><option value="11">Novembre</option><option value="12">Décembre</option></select><input id="proofYear" type="number" inputmode="numeric" step="1" min="1000" max="9999" required aria-label="Année d’affectation" placeholder="Année"></div><input id="proofPeriod" type="hidden"><div class="sm">Les périodes futures sont autorisées.</div></div></div>
+      <div class="two"><div class="field"><label for="proofDate">Date paiement</label><input id="proofDate" type="date" required></div><div class="field"><label for="proofSavings">Cotisation mensuelle</label><input id="proofSavings" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+      <div id="proofSavingsHelp" class="sm" style="margin:-4px 0 12px">Saisissez la cotisation réellement versée, même partielle, sans plafond maximum.</div>
+      <div class="field"><label for="proofSolidarity">Solidarité</label><input id="proofSolidarity" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+      <div class="two"><div class="field"><label for="proofLoan">Remboursement prêt</label><input id="proofLoan" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div><div id="proofInvestField" class="field"><label for="proofInvest">Investissement</label><input id="proofInvest" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div></div>
+      <div class="two"><div class="field"><label for="proofOther">Autre</label><input id="proofOther" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div><div class="field"><label for="proofOtherLabel">Précisez « Autre »</label><input id="proofOtherLabel" type="text"></div></div>
+      <div class="field"><label for="proofLoanId">Prêt concerné</label><select id="proofLoanId"><option value="">Choisir le prêt…</option></select></div>
+      <div class="field"><label for="proofRef">Référence transaction</label><input id="proofRef" type="text"></div>
+      <div class="field"><label for="proofFile">Document justificatif</label><input id="proofFile" type="file" required accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"><div class="sm">PDF, JPEG/JPG ou PNG — 3 Mo maximum (version test). Si votre photo est en HEIC, exportez-la en JPEG ou PNG avant l’envoi.</div></div>
+      <div class="checks"><div class="check"><span>Total</span><b id="proofTotalDisplay">0,00 HTG</b></div><div class="check"><span>Détail</span><b id="proofDetails">0,00 HTG</b></div><div class="check"><span>Écart</span><b id="proofGap">0,00 HTG</b></div></div>
+      <div class="actions"><button class="btn out" id="verifyProofBtn" type="button">Vérifier le montant</button><button class="btn" id="sendProofBtn" type="submit" disabled style="flex:1">Envoyer ma preuve</button></div>
+      <div id="proofMsg" class="notice" role="status" aria-live="polite">Vérifiez les montants et la période, puis envoyez le justificatif.</div>
+      </form>
+    </div>
+    <div class="sec">Mes preuves envoyées — cliquer pour afficher les détails</div>
+    <div id="proofs"></div>
+  </div>
+</section>
+</main>
+
+<nav aria-label="Navigation principale">
+  <button class="nav on" data-go="home" type="button"><svg class="ico"><use href="#i-home"/></svg>Accueil</button>
+  <button class="nav" data-go="summary" type="button"><svg class="ico"><use href="#i-chart"/></svg>Résumé</button>
+  <button class="nav" data-go="transactions" type="button"><svg class="ico"><use href="#i-swap"/></svg>Transactions</button>
+  <button class="nav" data-go="loans" type="button"><svg class="ico"><use href="#i-coin"/></svg>Prêts</button>
+  <button class="nav" data-go="plus" type="button"><svg class="ico"><use href="#i-grid"/></svg>Plus</button>
+</nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const state={token:'',data:null,verified:false,currency:'HTG',mutuelleCode:'MIDEM'};
+// PORTAL_RENDER_WATCHDOG: empêche tout voile de chargement de rester figé.
+setInterval(function(){var l=document.getElementById('loading');var p=document.getElementById('portal');if(l&&p&&!p.classList.contains('hidden')&&!l.classList.contains('hidden')){l.classList.add('hidden');}},1500);
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+
+function definirVisibilitePin(visible){
+  const input=$('#pin'),btn=$('#togglePin');
+  if(!input||!btn)return;
+  input.type=visible?'text':'password';
+  btn.setAttribute('aria-pressed',visible?'true':'false');
+  btn.setAttribute('aria-label',visible?'Masquer le PIN':'Afficher le PIN');
+  btn.title=visible?'Masquer le PIN':'Afficher le PIN';
+}
+const togglePinBtn=$('#togglePin');
+if(togglePinBtn){
+  togglePinBtn.addEventListener('click',function(){
+    definirVisibilitePin($('#pin').type==='password');
+    $('#pin').focus();
+  });
+}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function money(v){return new Intl.NumberFormat('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))+' '+(state.currency||'HTG')}
+function numberOnly(v){return new Intl.NumberFormat('fr-CA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))}
+function percent(v){return new Intl.NumberFormat('fr-CA',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(v||0))}
+function normalizeLoanRate(v){
+  const n=Number(v);
+  if(!isFinite(n)||n<=0)return null;
+  const allowed=[0.0075,0.01,0.015];
+  return allowed.reduce((best,r)=>Math.abs(r-n)<Math.abs(best-n)?r:best,allowed[0]);
+}
+function formatDate(v){
+  if(!v)return '—';
+
+  /*
+   * V46.9.10 — correction fuseau horaire
+   * Une date métier au format YYYY-MM-DD est une date locale,
+   * pas un instant UTC. On la reconstruit donc explicitement
+   * en année/mois/jour pour éviter 2026-09-01 -> 31 août au Canada.
+   */
+  if(typeof v==='string'){
+    const m=v.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|T)/);
+    if(m){
+      const dLocal=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
+      return new Intl.DateTimeFormat('fr-CA',{
+        year:'numeric',month:'short',day:'2-digit'
+      }).format(dLocal);
+    }
+  }
+
+  const d=new Date(v);
+  return isNaN(d)
+    ?String(v)
+    :new Intl.DateTimeFormat('fr-CA',{
+        year:'numeric',month:'short',day:'2-digit'
+      }).format(d);
+}
+function errorText(e){return e&&e.message?e.message:String(e||'Erreur inconnue.')}
+function forceUnlock(){const el=$('#loading');if(el){el.classList.add('hidden');el.style.display='none';el.setAttribute('aria-hidden','true');}document.documentElement.style.pointerEvents='';document.body.style.pointerEvents='';}
+function loading(on,t){const el=$('#loading'),txt=$('#loadingText');if(txt)txt.textContent=t||'Chargement…';if(!el)return;if(on){el.classList.remove('hidden');el.style.display='grid';el.removeAttribute('aria-hidden');}else{forceUnlock();}}
+function setMsg(id,msg,error=false,ok=false){const el=$('#'+id);if(!el)return;el.textContent=msg;el.className='msg'+(error?' error':(ok?' ok':''))}
+function setLoginMsgFinal(msg,error=false){const el=$('#loginMsg');if(!el)return;el.textContent=msg;el.className='msg'+(error?' error':'')}
+function resetPlus(){$$('.subpage').forEach(x=>x.classList.remove('on'));$('#plusRoot').style.display='block'}
+function go(p){$$('.nav').forEach(x=>x.classList.toggle('on',x.dataset.go===p));$$('.page').forEach(x=>x.classList.toggle('on',x.dataset.page===p));resetPlus();window.scrollTo(0,0)}
+function openSub(name){$('#plusRoot').style.display='none';$$('.subpage').forEach(x=>x.classList.remove('on'));const el=$('[data-sub="'+name+'"]');if(el)el.classList.add('on');window.scrollTo(0,0)}
+$$('.nav').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$$('[data-go-btn]').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.goBtn);if(b.dataset.openProof)setTimeout(()=>openSub('proofs'),0)}));
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openSub(b.dataset.open)));
+$$('.back').forEach(b=>b.addEventListener('click',resetPlus));
+$('#bell').addEventListener('click',()=>alert('Notifications prévues : rappel des preuves une semaine avant l’assemblée et rappel 30 minutes avant.'));
+
+function logout(reason){
+  if(inactivityTimer){clearTimeout(inactivityTimer);inactivityTimer=null;}
+  lastActivityAt=0;
+  document.body.classList.remove('ecam-session-concealed');
+  const expired=reason==='inactivity';
+  const token=state.token;
+  ecamViderCartesCirconstanceV5420();
+  state.token='';
+  state.data=null;
+  state.verified=false;
+  resetProofFormV546();
+  loading(false);
+  try{$('#portal').classList.add('hidden');}catch(e){}
+  try{$('#loginScreen').classList.remove('hidden');}catch(e){}
+  try{ecamChangerEtapePin(false);}catch(e){}
+  try{$('#account').focus();}catch(e){}
+  setMsg('loginMsg',expired?'Votre session a expiré après 5 minutes d’inactivité. Reconnectez-vous pour accéder à votre compte.':'',false,false);
+  if(token){
+    try{
+      google.script.run
+        .withFailureHandler(function(err){console.warn('Déconnexion serveur non confirmée :',err);})
+        .deconnecterPortailV14G(token);
+    }catch(err){console.warn('Déconnexion locale effectuée :',err);}
+  }
+}
+const logoutBtn=$('#logoutBtn'); if(logoutBtn) logoutBtn.addEventListener('click',logout);
+const logoutBtnPlus=$('#logoutBtnPlus'); if(logoutBtnPlus) logoutBtnPlus.addEventListener('click',logout);
+
+// V54.7 — échéance absolue, indépendante de la suspension du minuteur mobile.
+const INACTIVITY_TIMEOUT_MS=5*60*1000;
+let inactivityTimer=null;
+let lastActivityAt=0;
+function checkInactivityV547(){
+  if(!state.token)return false;
+  if(!lastActivityAt || Date.now()-lastActivityAt>=INACTIVITY_TIMEOUT_MS){
+    logout('inactivity');return false;
+  }
+  return true;
+}
+function scheduleInactivityV547(){
+  if(inactivityTimer!==null)clearTimeout(inactivityTimer);
+  inactivityTimer=null;
+  if(!state.token)return;
+  const remaining=INACTIVITY_TIMEOUT_MS-(Date.now()-lastActivityAt);
+  inactivityTimer=setTimeout(function(){
+    if(checkInactivityV547())scheduleInactivityV547();
+  },Math.max(0,remaining));
+}
+function resetInactivityTimer(){
+  if(!state.token)return;
+  lastActivityAt=Date.now();
+  scheduleInactivityV547();
+}
+function recordActivityV547(evt){
+  if(!state.token || document.hidden || !evt.isTrusted)return;
+  // Vérifier AVANT de repousser l'échéance : un premier toucher tardif ne réouvre pas le compte.
+  if(!checkInactivityV547()){
+    if(evt.cancelable)evt.preventDefault();
+    evt.stopImmediatePropagation();return;
+  }
+  resetInactivityTimer();
+}
+['pointerdown','keydown','touchstart','touchmove','wheel','input','click'].forEach(function(evt){
+  document.addEventListener(evt,recordActivityV547,{capture:true,passive:false});
+});
+function concealSessionV547(){
+  if(state.token)document.body.classList.add('ecam-session-concealed');
+}
+function resumeSessionV547(){
+  if(document.hidden)return;
+  if(state.token && checkInactivityV547())scheduleInactivityV547();
+  document.body.classList.remove('ecam-session-concealed');
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)concealSessionV547();else resumeSessionV547();
+});
+window.addEventListener('pagehide',concealSessionV547);
+window.addEventListener('pageshow',resumeSessionV547);
+window.addEventListener('focus',resumeSessionV547);
+
+
+// L'étape de sélection n'authentifie pas l'associé ; l'accès reste contrôlé côté serveur.
+let ecamEtapePIN=false;
+function ecamChangerEtapePin(versPin){
+  ecamEtapePIN=Boolean(versPin);
+  $('#ecamAccountStep').classList.toggle('hidden',ecamEtapePIN);
+  $('#ecamPinStep').classList.toggle('hidden',!ecamEtapePIN);
+  $('#account').required=!ecamEtapePIN;
+  $('#pin').required=ecamEtapePIN;
+  if(!ecamEtapePIN){$('#pin').value='';definirVisibilitePin(false);}
+  setLoginMsgFinal('');
+  if(ecamEtapePIN)$('#pin').focus();else $('#account').focus();
+}
+$('#ecamChangeAccount').addEventListener('click',function(){ecamChangerEtapePin(false);});
+$('#pin').required=false;
+
+$('#loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const account=$('#account').value.trim().toUpperCase();
+  const isMusoAccount=/^009-[A-Z0-9-]+$/i.test(account);
+  const isMidemAccount=/^007-[A-Z0-9-]+$/i.test(account);
+  if(!ecamEtapePIN){
+    if(!isMusoAccount&&!isMidemAccount){
+      setLoginMsgFinal('Numéro de compte non reconnu. Utilisez un numéro commençant par 007- ou 009-.',true);
+      return;
+    }
+    $('#account').value=account;
+    $('#ecamWelcomeName').textContent=isMusoAccount?'Bienvenue dans MuSo Ensemble':'Bienvenue dans MIDEM';
+    $('#ecamSelectedAccount').textContent='Compte : '+account;
+    ecamChangerEtapePin(true);
+    return;
+  }
+  const pin=$('#pin').value.trim();
+  if(!/^\d{6}$/.test(pin)){setMsg('loginMsg','Le PIN doit contenir exactement 6 chiffres.',true);return;}
+
+  const isMuso=/^009-/i.test(account);
+  const isMidem=/^007-/i.test(account);
+  if(!isMuso && !isMidem){
+    setMsg('loginMsg','Numéro de compte non reconnu. Les comptes ECAM commencent par 007- ou 009-.',true);
+    return;
+  }
+
+  // Une seule tentative à la fois. Le délai d'affichage ne coupe pas l'appel serveur.
+  if(window.ecamAuthPending)return;
+  window.ecamAuthPending=true;
+  const sequence=(window.ecamAuthSequence||0)+1;
+  window.ecamAuthSequence=sequence;
+  const submitBtn=$('#ecamLoginBtn') || $('#ecamPinStep button[type="submit"]');
+  if(submitBtn)submitBtn.disabled=true;
+  loading(true,isMuso?'Authentification MuSo en cours…':'Authentification MIDEM en cours…');
+  setLoginMsgFinal('');
+  const started=Date.now();
+  const resetAuthUI=function(){
+    window.ecamAuthPending=false;
+    if(submitBtn)submitBtn.disabled=false;
+    forceUnlock();
+  };
+  const loginWatchdog=setTimeout(function(){
+    if(sequence!==window.ecamAuthSequence)return;
+    window.ecamAuthSequence++;
+    resetAuthUI();
+    setLoginMsgFinal('Le service d’authentification ne répond pas après 45 secondes. Vérifiez les exécutions Apps Script du portail, puis réessayez. Aucune nouvelle tentative de PIN n’a été lancée automatiquement.',true);
+    console.warn('ECAM : authentification sans réponse après 45 s',isMuso?'MUSO':'MIDEM');
+  },45000);
+  const onSuccess=function(data){
+    clearTimeout(loginWatchdog);
+    if(sequence!==window.ecamAuthSequence){
+      // La réponse est trop tardive pour cette tentative. Ne pas ouvrir une session périmée.
+      if(data&&data.sessionToken){
+        try{google.script.run.withFailureHandler(()=>{}).deconnecterPortailV14G(data.sessionToken);}catch(e){}
+      }
+      return;
+    }
+    resetAuthUI();
+    try{
+      if(!data||!data.sessionToken)throw new Error('Aucune session renvoyée par le serveur.');
+      state.token=data.sessionToken;
+      resetInactivityTimer();
+      if(document.hidden)concealSessionV547();
+      state.data=data;
+      console.info('ECAM : authentification terminée en',Math.round((Date.now()-started)/1000),'s');
+      afficherCoquilleProgressiveV500_(data,account);
+      chargerCompteProgressifV500_();
+    }catch(err){
+      console.error('ECAM : erreur après authentification',err);
+      state.token='';
+      $('#portal').classList.add('hidden');
+      $('#loginScreen').classList.remove('hidden');
+      setLoginMsgFinal('Authentification reçue, mais ouverture du compte impossible : '+errorText(err),true);
+    }
+  };
+  const onFailure=function(err){
+    clearTimeout(loginWatchdog);
+    if(sequence!==window.ecamAuthSequence)return;
+    resetAuthUI();
+    console.error('ECAM : authentification échouée après',Math.round((Date.now()-started)/1000),'s',err);
+    const t=errorText(err);
+    if(/Trop de tentatives|Patientez 15 minutes|pas encore activé|pas autorisé/i.test(t)){
+      setLoginMsgFinal(t,true);
+    }else if(/Numéro de compte ou PIN incorrect/i.test(t)){
+      setLoginMsgFinal('Numéro de compte ou PIN incorrect.',true);
+    }else{
+      setLoginMsgFinal('Service indisponible : '+t,true);
+    }
+  };
+  try{
+    google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onFailure)
+      .authentifierAssocieV14G(account,pin);
+  }catch(err){onFailure(err);}
+
+});
+
+function afficherCoquilleProgressiveV500_(auth,account){
+  const data=auth||{};
+  $('#loginScreen').classList.add('hidden');
+  $('#portal').classList.remove('hidden');
+  applyNetworkTheme(data);
+
+  const isMuso=String((data.mutuelle&&data.mutuelle.code)||'').toUpperCase()==='MUSO';
+  $('#welcomeName').textContent='Bienvenue';
+  $('#welcomeAccount').textContent=String(account||'')+(isMuso?' • MuSo Ensemble':' • MIDEM');
+  $('#memberLine').textContent=String(account||'')+' • Chargement du compte…';
+
+  ['mDepot','mCotisation','mSolidarite','mInvestissement','mRemboursement'].forEach(function(id){
+    const el=$('#'+id); if(el)el.textContent='…';
+  });
+  if($('#mInteretHero'))$('#mInteretHero').textContent='…';
+  if($('#mCapitalHero'))$('#mCapitalHero').textContent='…';
+  if($('#mNbMouvements'))$('#mNbMouvements').textContent='…';
+  if($('#mNbCycle'))$('#mNbCycle').textContent='…';
+  if($('#movements'))$('#movements').innerHTML='<tr><td colspan="9" style="text-align:center">Chargement des transactions…</td></tr>';
+  if($('#loans'))$('#loans').innerHTML='<div class="notice">Chargement des prêts…</div>';
+  if($('#proofs'))$('#proofs').innerHTML='<div class="notice">Chargement des preuves…</div>';
+  go('home');
+}
+
+function chargerCompteProgressifV500_(){
+  if(!state.token)return;
+  const tokenAttendu=state.token;
+  let fini=false;
+  const attente=setTimeout(function(){
+    if(fini || state.token!==tokenAttendu)return;
+    const el=$('#memberLine');
+    if(el)el.textContent='Le serveur met trop de temps à charger les données. Consultez Apps Script > Exécutions (obtenirDonneesPortailV14G).';
+  },45000);
+  google.script.run
+    .withSuccessHandler(function(data){
+      fini=true;clearTimeout(attente);
+      if(state.token!==tokenAttendu||!checkInactivityV547())return;
+      try{
+        state.data=data||{};
+        render(data||{});
+      }catch(err){
+        console.error('Erreur rendu données V50.1 :',err);
+        forceUnlock();
+      }
+    })
+    .withFailureHandler(function(err){
+      fini=true;clearTimeout(attente);
+      if(state.token!==tokenAttendu)return;
+      console.error('Erreur chargement compte V50.1 :',err);
+      forceUnlock();
+      if($('#memberLine'))$('#memberLine').textContent='Connexion validée, mais données indisponibles : '+errorText(err);
+    })
+    .obtenirDonneesPortailV14G(state.token);
+}
+
+
+function applyNetworkTheme(data){
+  const m=data&&data.mutuelle?data.mutuelle:{code:'MIDEM',nom:'MIDEM',devise:'HTG',theme:'midem'};
+  const f=data&&data.fonctionnalites?data.fonctionnalites:{};
+
+  state.currency=String(m.devise||'HTG');
+  state.mutuelleCode=String(m.code||'MIDEM').toUpperCase();
+
+  const isMuso=state.mutuelleCode==='MUSO';
+  const totalLabel=$('#proofTotalLabel');
+  const savingsHelp=$('#proofSavingsHelp');
+  const investProofField=$('#proofInvestField');
+  if(totalLabel) totalLabel.textContent='Total déposé ('+state.currency+')';
+  if(savingsHelp) savingsHelp.textContent=isMuso
+    ?'Saisissez la cotisation réellement versée. Les montants MuSo Ensemble sont enregistrés en USD.'
+    :'Saisissez la cotisation réellement versée, même partielle, sans plafond maximum.';
+  if(investProofField) investProofField.style.display=isMuso?'none':'';
+  if(isMuso){
+    if($('#proofInvest')) $('#proofInvest').value='0';
+    setMsg('proofMsg','Votre preuve sera enregistrée dans MuSo Ensemble puis soumise à validation avant intégration dans ECAM Gestion.',false);
+  }else{
+    setMsg('proofMsg','Votre preuve sera enregistrée dans MIDEM puis soumise à validation.',false);
+  }
+
+  document.body.classList.toggle('theme-muso',isMuso);
+  const cur=$('#currencyHero'); if(cur)cur.textContent=state.currency;
+
+  const proofHome=$('#homeProofBtn');
+  const proofPlus=$('#proofPlusCard');
+  const docs=$('#documentsPlusCard');
+  const meeting=$('#meetingCard');
+  const cef=$('#cefCard');
+  const invest=$('#investRow');
+  const prime=$('#primeCard');
+
+  if(proofHome)proofHome.style.display=f.preuvesPaiement===false?'none':'inline-grid';
+  if(proofPlus)proofPlus.style.display=f.preuvesPaiement===false?'none':'block';
+  if(docs)docs.style.display=f.documentsMidem===false?'none':'block';
+  if(meeting){
+    const showMeeting=state.mutuelleCode==='MUSO'
+      ?f.assembleeMuso!==false
+      :f.assembleeMidem!==false;
+    meeting.style.display=showMeeting?'block':'none';
+  }
+  if(cef){
+    const showCef=state.mutuelleCode==='MUSO'
+      ?f.cefMuso!==false
+      :f.cefMidem!==false;
+    cef.style.display=showCef?'block':'none';
+  }
+
+  if(state.mutuelleCode==='MUSO'){
+    if(invest)invest.style.display='none';
+    if(prime)prime.style.display='flex';
+  }else{
+    if(invest)invest.style.display='';
+    if(prime)prime.style.display='';
+  }
+}
+
+function render(data){loading(false);applyNetworkTheme(data);const profile=data.profil||{},k=data.kpis||data.kpisSource||{},moves=data.mouvements||[],loans=data.prets||data.pretsSource||[],cycles=data.cycles||[],proofs=data.preuves||[],prime=data.prime||{montant:0,statut:'À capitaliser en fin de cycle'},mise=data.miseNiveau||{concerne:false,requis:0,verse:0,solde:0};$('#loginScreen').classList.add('hidden');$('#portal').classList.remove('hidden');$('#welcomeName').textContent='Bienvenue, '+(profile.prenom||'associé-e');$('#welcomeAccount').textContent=(profile.code||'')+(profile.position?' • '+profile.position:'');$('#memberLine').textContent=(profile.code||'')+' • '+((profile.prenom||'')+' '+(profile.nom||'')).trim();setMoney('mDepot',k.depotCumule);setMoney('mCotisation',k.epargneValidee!=null?k.epargneValidee:k.cotisationCumulee);setMoney('mSolidarite',k.solidariteCumulee);setMoney('mInvestissement',k.investissementCumule);setMoney('mRemboursement',k.remboursementCumuleV2!=null?k.remboursementCumuleV2:k.remboursementCumule);const inter=k.interetsGagnes!=null?k.interetsGagnes:(k.interetsAffectesV2!=null?k.interetsAffectesV2:0);const cap=k.capitalActuel!=null?k.capitalActuel:(k.capitalAffecteV2!=null?k.capitalAffecteV2:0);$('#mInteretHero').textContent=money(inter);$('#mCapitalHero').textContent=numberOnly(cap);$('#mNbMouvements').textContent=String(moves.length);$('#mNbCycle').textContent=String(moves.length);$('#primeAmount').textContent=money(prime.montant||0);$('#primeStatus').textContent=prime.statut||(state.mutuelleCode==='MUSO'?'Information MuSo Ensemble':'À capitaliser en fin de cycle');const primeDescription=$('#primeDescription');if(primeDescription)primeDescription.textContent=state.mutuelleCode==='MUSO'?'Prime indicative communiquée par MuSo Ensemble. Ce montant est affiché séparément du capital actuel ; son attribution et sa prise en compte suivent les règles et la validation de la mutuelle.':'Cette prime est présentée à titre indicatif. Elle n’est pas encore incluse dans votre capital actuel. Elle sera intégrée à vos avoirs lors de la clôture du cycle, conformément aux règles de la mutuelle.';if(mise&&Number(mise.verse||0)>0){$('#miseNiveauBox').classList.remove('hidden');$('#miseNiveauVerse').textContent=money(mise.verse)}else $('#miseNiveauBox').classList.add('hidden');safeRenderSection('mouvements',()=>renderMovements(moves));safeRenderSection('prêts',()=>renderLoans(loans,moves,data.remboursementInfos||{}));safeRenderSection('cycles',()=>renderCycles(cycles,data.cycleDefaut));safeRenderSection('preuves',()=>renderProofs(proofs));safeRenderSection('sélection prêt',()=>fillLoanSelect(loans));safeRenderSection('anniversaire',()=>{const z=$('#birthdayToday');if(z)z.textContent='Recherche des cartes publiées…';});
+safeRenderSection('actualités ECAM',()=>renderEcamNews(data.actualitesEcam||[]));
+if(state.mutuelleCode==='MIDEM'){
+  safeRenderSection('assemblée',()=>renderMeetingNetwork((data.reunions||{}).midem,'MIDEM'));
+  safeRenderSection('anniversaire du jour',()=>chargerAnniversaireDuJourPortail());
+  safeRenderSection('élections et formations',()=>chargerActivitesCef());
+  safeRenderSection('contrôle preuve',()=>updateProofControl(data));
+}else{
+  safeRenderSection('assemblée',()=>renderMeetingNetwork((data.reunions||{}).muso,'MUSO'));
+  safeRenderSection('anniversaire du jour',()=>chargerAnniversaireDuJourPortail());
+  safeRenderSection('élections et formations',()=>chargerActivitesCef());
+  safeRenderSection('contrôle preuve',()=>updateProofControl(data));
+}
+go('home');safeRenderSection('cartes de circonstance',()=>ecamAfficherCartesCirconstanceV5420(state.token,state.mutuelleCode,profile.code||''));}
+function safeRenderSection(label,fn){try{fn()}catch(err){console.error('Erreur section '+label+' :',err)}}
+
+// Sécurité supplémentaire : si le portail est visible, aucun voile de chargement ne doit pouvoir le bloquer.
+setInterval(function(){
+  const portal=$('#portal'), overlay=$('#loading');
+  if(portal && overlay && !portal.classList.contains('hidden') && !overlay.classList.contains('hidden')){
+    forceUnlock();
+  }
+},750);
+
+function setMoney(id,v){const el=$('#'+id);if(el)el.textContent=money(v)}
+function renderMovements(rows){const body=$('#movements');body.innerHTML='';if(!rows.length){body.innerHTML='<tr><td colspan="9" style="text-align:center">Aucun mouvement disponible.</td></tr>';return}rows.slice().reverse().forEach(m=>{const tr=document.createElement('tr');[formatDate(m.periode),money(m.depot),money(m.cotisation),money(m.solidarite),money(m.investissement),money(m.remboursement),money(m.interet),money(m.capital),m.note||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)})}
+function renderCycles(cycles,def){const body=$('#cycles'),sel=$('#cycle');body.innerHTML='';sel.innerHTML='';cycles.forEach(c=>{const name=c.nom||c.code||'Cycle';const o=document.createElement('option');o.value=name;o.textContent=name;sel.appendChild(o);const tr=document.createElement('tr');[name,money(c.depot),money(c.cotisation),money(c.solidarite),money(c.remboursement),money(c.amende),money(c.investissement)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});if(!cycles.length){body.innerHTML='<tr><td colspan="7">Aucune donnée de cycle disponible.</td></tr>';sel.innerHTML='<option value="">Cycle</option>'}else if(def)sel.value=def}
+function renderLoans(loans,moves,rembInfo){
+  const z=$('#loans');z.innerHTML='';
+  if(!loans.length){z.innerHTML='<div class="notice">Aucun prêt opérationnel affiché.</div>';return}
+
+  const info=rembInfo||{};
+  const cyclePrecedent=Number(info.remboursementCyclePrecedent||0);
+  const cycleActuel=Number(info.remboursementCycleActuel||0);
+  const prelevementCapital=Number(info.prelevementCapital||0);const remboursementAutomatique=Number(info.remboursementAutomatique||0);
+
+  // Affichage conditionnel : aucune ligne inutile à zéro.
+  if(cyclePrecedent>0.009 || prelevementCapital>0.009 || remboursementAutomatique>0.009){
+    const box=document.createElement('div');
+    box.className='loan-card';
+    let stats='';
+
+    if(cyclePrecedent>0.009){
+      stats+=loanStat('Remboursements cycle précédent',money(cyclePrecedent));
+    }
+
+    stats+=loanStat('Remboursements cycle actuel',money(cycleActuel));
+
+    if(prelevementCapital>0.009){
+      stats+=loanStat('Dont prélèvement sur capital',money(prelevementCapital));
+    }
+    if(remboursementAutomatique>0.009){
+      stats+=loanStat('Dont remboursement automatique',money(remboursementAutomatique));
+    }
+
+    box.innerHTML=
+      '<div class="loan-top"><div><div class="ttl">Ventilation des remboursements</div>'+
+      '<div class="sm">Informations officielles lues dans la feuille Remboursement</div></div></div>'+
+      '<div class="loan-grid">'+stats+'</div>'+
+      ((prelevementCapital>0.009||remboursementAutomatique>0.009)
+        ?'<div class="sm" style="margin-top:8px">'+
+          (state.mutuelleCode==='MUSO'
+            ?'Le remboursement automatique est déjà compris dans le remboursement du cycle.'
+            :'Le prélèvement sur capital est déjà inclus dans le remboursement du cycle. Il n’est pas ajouté une seconde fois.')+
+          '</div>'
+        :'');
+    z.appendChild(box);
+  }
+
+  const allMoves=Array.isArray(moves)?moves:[];
+  loans.forEach((p,index)=>{
+    const statut=p.statutSource||p.statutOperationnel||p.statut||'En cours';
+    const remboursement=p.paiementsV2Total!=null?p.paiementsV2Total:p.remboursementCumule;
+    const solde=p.soldeInitialSuiviV2Source!=null?p.soldeInitialSuiviV2Source:p.solde;
+    const capRem=p.capitalV2Total!=null
+      ?p.capitalV2Total
+      :(p.capitalRembourse!=null
+        ?p.capitalRembourse
+        :Math.max(0,Number(p.capitalAccorde||0)-Number(p.solde||0)));
+    const tauxPret=normalizeLoanRate(p.tauxSource!=null?p.tauxSource:p.taux);
+    const details=Array.isArray(p.paiementsDetails)&&p.paiementsDetails.length
+      ? p.paiementsDetails.slice()
+      : allMoves.filter(m=>String(m.pretId||'').trim()===String(p.id||'').trim()&&Number(m.remboursement||0)>0);
+    details.sort((a,b)=>String(a.periode||a.date||'').localeCompare(String(b.periode||b.date||'')));
+
+    let capitalRestant=Number(p.capitalAccorde||0);
+    const rows=details.map((m)=>{
+      const paiement=Number(m.paiement!=null?m.paiement:m.remboursement||0);
+      const interet=Number(m.interet!=null?m.interet:m.interetAffecte||0);
+      const capital=Number(m.capital!=null?m.capital:m.capitalAffecte||0);
+      const avant=capitalRestant;
+      capitalRestant=m.capitalRestant!=null?Number(m.capitalRestant):Math.max(0,avant-capital);
+      let taux=m.tauxApplique!=null?Number(m.tauxApplique):(m.taux!=null?Number(m.taux):null);
+      if((taux==null||!isFinite(taux)||taux===0)&&avant>0&&interet>0)taux=interet/avant;
+      taux=normalizeLoanRate(taux);
+      if(taux==null&&tauxPret!=null)taux=tauxPret;
+      return {
+        periode:m.periode||m.date||'',paiement,interet,capital,
+        capitalRestant:m.capitalRestant!=null?Number(m.capitalRestant):capitalRestant,
+        taux,note:m.note||m.commentaire||m.type||'—'
+      };
+    });
+
+    const hid='loanHistory'+index;
+    const d=document.createElement('div');d.className='loan-card';
+    const statsHtml=state.mutuelleCode==='MUSO'
+      ?loanStat('Capital accordé',money(p.capitalAccorde))+
+       loanStat('Durée',p.duree?String(p.duree)+' mois':'—')+
+       loanStat('Total à rembourser',money(p.totalARembourser||0))+
+       loanStat('Remboursement cumulé',money(remboursement))+
+       loanStat('Intérêts prévisionnels',money(p.interetPrevisionnel||p.interetAffecte||0))+
+       loanStat('Solde du prêt',money(solde))
+      :loanStat('Capital accordé',money(p.capitalAccorde))+
+       loanStat('Taux',tauxPret==null?'—':percent(tauxPret))+
+       loanStat('Remboursement cumulé',money(remboursement))+
+       loanStat('Capital remboursé',money(capRem))+
+       loanStat('Intérêts affectés',money(p.interetAffecte||0))+
+       loanStat('Solde du prêt',money(solde));
+
+    d.innerHTML='<div class="loan-top"><div><div class="ttl">'+esc(p.id||'')+'</div><div class="sm">'+esc(p.motif||'Motif non renseigné')+'</div></div><span class="loan-status">'+esc(statut)+'</span></div>'+
+      '<div class="loan-grid">'+statsHtml+'</div>'+
+      '<button class="btn out loan-history-toggle" type="button" aria-expanded="false" aria-controls="'+hid+'">Voir les remboursements</button>'+
+      '<div class="loan-history" id="'+hid+'">'+(state.mutuelleCode==='MUSO'?renderLoanHistoryMuso(rows):renderLoanHistory(rows))+'</div>';
+    const btn=d.querySelector('.loan-history-toggle'),history=d.querySelector('.loan-history');
+    btn.addEventListener('click',()=>{const open=history.classList.toggle('on');btn.textContent=open?'Masquer les remboursements':'Voir les remboursements';btn.setAttribute('aria-expanded',open?'true':'false')});
+    z.appendChild(d);
+  })
+}
+function renderLoanHistoryMuso(rows){
+  if(!rows.length)return '<div class="loan-history-empty">Aucun remboursement détaillé disponible pour ce prêt.</div>';
+  let html='<div class="loan-history-title">Historique des remboursements</div><div class="loan-history-wrap"><table class="loan-history-table"><thead><tr><th>Période</th><th>Paiement reçu</th><th>Note</th></tr></thead><tbody>';
+  rows.forEach(r=>{html+='<tr><td>'+esc(formatDate(r.periode))+'</td><td class="num">'+esc(money(r.paiement))+'</td><td>'+esc(r.note||'—')+'</td></tr>'});
+  return html+'</tbody></table></div>';
+}
+
+function renderLoanHistory(rows){
+  if(!rows.length)return '<div class="loan-history-empty">Aucun remboursement détaillé disponible pour ce prêt.</div>';
+  let html='<div class="loan-history-title">Historique des remboursements</div><div class="loan-history-wrap"><table class="loan-history-table"><thead><tr><th>Période</th><th>Paiement reçu</th><th>Taux appliqué</th><th>Intérêt</th><th>Capital</th><th>Capital restant</th><th>Note</th></tr></thead><tbody>';
+  rows.forEach(r=>{html+='<tr><td>'+esc(formatDate(r.periode))+'</td><td class="num">'+esc(money(r.paiement))+'</td><td class="num">'+esc(r.taux==null?'—':percent(r.taux))+'</td><td class="num">'+esc(money(r.interet))+'</td><td class="num">'+esc(money(r.capital))+'</td><td class="num">'+esc(money(r.capitalRestant))+'</td><td>'+esc(r.note||'—')+'</td></tr>'});
+  return html+'</tbody></table></div>'
+}
+function loanStat(l,v){return '<div class="loan-stat"><small>'+esc(l)+'</small><strong>'+esc(v)+'</strong></div>'}
+function fillLoanSelect(loans){const s=$('#proofLoanId');s.innerHTML='<option value="">Choisir le prêt…</option>';loans.forEach(p=>{const o=document.createElement('option');o.value=p.id||'';o.textContent=(p.id||'')+' — '+(p.statutSource||p.statutOperationnel||'En cours');s.appendChild(o)})}
+function renderProofs(proofs){const z=$('#proofs');z.innerHTML='';if(!proofs.length){z.innerHTML='<div class="notice">Aucune preuve envoyée.</div>';return}proofs.forEach(p=>{const status=String(p.statut||'Reçu'),d=document.createElement('div');d.className='proof-item';const left=document.createElement('div');left.innerHTML='<strong>'+esc(p.periode||'Preuve de paiement')+'</strong><div class="proof-meta">Envoi : '+esc(p.dateEnvoi||'—')+'<br>Total : '+esc(money(p.totalDepose))+(Number(p.miseNiveau||0)!==0?' • Mise à niveau (historique) : '+esc(money(p.miseNiveau)):'')+' • Remboursement : '+esc(money(p.remboursement))+'<br>Référence : '+esc(p.reference||'—')+' • Prêt : '+esc(p.pretId||'—')+(p.commentaire?'<br>Commentaire : '+esc(p.commentaire):'')+'</div>';if(p.id){const a=document.createElement('button');a.className='btn out';a.type='button';a.textContent='Télécharger';a.addEventListener('click',()=>downloadProof(p.id));const pa=document.createElement('div');pa.className='proof-actions';pa.appendChild(a);left.appendChild(pa)}const right=document.createElement('span');right.className='status-pill '+(/valid/i.test(status)?'valid':'');right.textContent=status;d.appendChild(left);d.appendChild(right);z.appendChild(d)})}
+function renderBirthdayToday(items){const z=$('#birthdayToday'),today=new Date(),t=(items||[]).filter(i=>i&&i.date&&sameCalendarDay(i.date,today));if(!t.length){z.textContent='Aucun anniversaire publié aujourd’hui.';return}const i=t[0];z.textContent=((i.prenom||'')+' '+(i.nom||i.titre||'')).trim()||'Anniversaire MIDEM'}
+function sameCalendarDay(v,d){const x=new Date(v);return !isNaN(x)&&x.getMonth()===d.getMonth()&&x.getDate()===d.getDate()}
+function renderEcamNews(items){const z=$('#ecamNews');if(!items||!items.length){z.textContent='Aucune publication ECAM disponible pour le moment.';return}const latest=items.slice().sort((a,b)=>(new Date(b.date||0))-(new Date(a.date||0)))[0];z.textContent=(latest.titre||'Actualité ECAM')+(latest.resume?' — '+latest.resume:'')}
+function renderMeetingNetwork(info,mutuelle){
+  const data=(typeof info==='string')?{url:info}:((info&&typeof info==='object')?info:{});
+  const isMuso=String(mutuelle||'').toUpperCase()==='MUSO';
+  const a=$('#meetMidem');
+  const title=$('#meetingTitle');
+  const desc=$('#meetingDescription');
+  const dateEl=$('#nextMeetingDate');
+  const timeEl=$('#meetingTime');
+  
+
+  const fallback=isMuso
+    ?'https://meet.google.com/iwn-yavb-mvs'
+    :'https://meet.google.com/hrn-zxnz-gjs';
+  const u=String(data.url||'').trim();
+  a.href=/^https:\/\/meet\.google\.com\//i.test(u)?u:fallback;
+  a.style.opacity='1';
+  a.style.pointerEvents='auto';
+
+  if(isMuso){
+    if(title)title.textContent=data.titre||'Assemblée Générale Ensemble — Cycle 2025–2027';
+    if(desc)desc.textContent='Les assemblées MuSo Ensemble se tiennent chaque deuxième dimanche du mois.';
+    const d=nextNthSunday(new Date(),2);
+    if(dateEl)dateEl.textContent=new Intl.DateTimeFormat('fr-CA',{
+      weekday:'long',day:'numeric',month:'long',year:'numeric'
+    }).format(d);
+    if(timeEl)timeEl.textContent='De '+formatClock(data.heureDebut||'15:00')+' à '+formatClock(data.heureFin||'17:00')+' • '+(data.fuseau||'America/Toronto');
+  }else{
+    if(title)title.textContent='Prochaine assemblée';
+    if(desc)desc.textContent='Les assemblées MIDEM se tiennent chaque premier dimanche du mois.';
+    const d=nextNthSunday(new Date(),1);
+    if(dateEl)dateEl.textContent=new Intl.DateTimeFormat('fr-CA',{
+      weekday:'long',day:'numeric',month:'long',year:'numeric'
+    }).format(d);
+    if(timeEl)timeEl.textContent='';
+  }
+}
+function formatClock(v){
+  const s=String(v||'').trim();
+  const m=s.match(/^(\d{1,2}):(\d{2})$/);
+  if(!m)return s;
+  return Number(m[1])+' h '+m[2];
+}
+function nextNthSunday(now,n){
+  function nth(y,m){
+    const first=new Date(y,m,1);
+    const firstSunday=1+(7-first.getDay())%7;
+    return new Date(y,m,firstSunday+7*(n-1));
+  }
+  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let d=nth(now.getFullYear(),now.getMonth());
+  if(d<today)d=nth(now.getFullYear(),now.getMonth()+1);
+  return d;
+}
+function renderMeetingLink(url){renderMeetingNetwork(url,'MIDEM')}
+function renderNextMeetingDate(){renderMeetingNetwork({},'MIDEM')}
+function nextFirstSunday(now){return nextNthSunday(now,1)}
+// ECAM FinInc V54.2 : actualisation explicite (aucun changement d'authentification).
+(function(){
+  const btn=document.getElementById('birthdayRefreshBtn');
+  if(btn) btn.addEventListener('click',function(){chargerAnniversaireDuJourPortail();});
+})();
+function chargerAnniversaireDuJourPortail(){
+  const token=state.token, z=$('#birthdayToday');
+  if(!z)return;
+  if(!token){z.textContent='Connectez-vous pour afficher les cartes.';return;}
+  z.textContent='Recherche des cartes publiées… (V54.2)';
+  console.info('ECAM Anniversaires V54.2 : demande sécurisée pour '+String(state.mutuelleCode));
+  google.script.run
+    .withSuccessHandler(function(response){
+      if(state.token!==token)return;
+      if(!response||response.ok!==true){
+        z.textContent='Le service des anniversaires ne répond pas correctement.';
+        return;
+      }
+      if(response.mutuelle && response.mutuelle!==state.mutuelleCode){
+        z.textContent='La session de mutuelle doit être vérifiée.';
+        return;
+      }
+      console.info('ECAM Anniversaires V54.2 : cartes reçues '+(Array.isArray(response.items)?response.items.length:0));
+      renderEcamCartesReseauV54(Array.isArray(response.items)?response.items:[]);
+    })
+    .withFailureHandler(function(err){
+      if(state.token!==token)return;
+      console.warn('ECAM Anniversaires: lecture indisponible',err&&err.message||err);
+      z.textContent='Lecture des anniversaires indisponible (V54.2). Vérifiez le fichier serveur et les Exécutions Apps Script.';
+    })
+    .ecamFinincAnnivCartesSessionV54(token);
+}
+function renderEcamCartesReseauV54(items){
+  const zone=$('#birthdayToday');
+  if(!zone)return;
+  zone.replaceChildren();
+  if(!items||!items.length){zone.textContent='Aucun anniversaire publié aujourd’hui pour '+String(state.mutuelleCode||'cette mutuelle')+' (lecteur V54.2).';return;}
+  const color=state.mutuelleCode==='MUSO'?'#1a6d4f':'#255ba1';
+  items.forEach(function(item){
+    const isTest=String(item.mode||'').toUpperCase()==='TEST';
+    const article=document.createElement('article');
+    article.style.cssText='margin-top:10px;padding:12px;border-radius:12px;border:2px solid '+color+';background:linear-gradient(120deg,'+color+',#12305e);color:white;overflow:hidden';
+    const titre=document.createElement('div');
+    titre.style.cssText='font-weight:800;font-size:15px;color:#f8db89;margin-bottom:8px';
+    titre.textContent=isTest?'🧪 CARTE DE DÉMONSTRATION — TEST':'🎂 Joyeux anniversaire !';
+    article.appendChild(titre);
+    if(!isTest){
+      const nom=document.createElement('div');
+      nom.style.cssText='font-weight:700;margin:8px 0';
+      nom.textContent=[item.prenom,item.nom].filter(Boolean).join(' ');
+      article.appendChild(nom);
+    }
+    const imgUrl=String(item.imageDataUrl||'');
+    if(/^data:image\/(?:jpeg|svg\+xml);base64,/i.test(imgUrl)){
+      const img=document.createElement('img');
+      img.src=imgUrl;
+      img.alt=isTest?'Carte test MuSo Ensemble':'Carte anniversaire ECAM';
+      img.loading='lazy';
+      img.style.cssText='display:block;width:100%;height:auto;max-height:500px;object-fit:contain;background:white;border-radius:9px';
+      img.onerror=function(){img.remove();const p=document.createElement('p');p.textContent='La carte est publiée, mais l’image ne peut pas être chargée.';article.appendChild(p);};
+      article.appendChild(img);
+    }
+    const msg=document.createElement('p');
+    msg.style.cssText='font-size:12px;line-height:1.5;margin:9px 0 0;color:#f4eddb';
+    msg.textContent=item.message||(isTest?'Carte de démonstration.':'La famille ECAM vous souhaite santé, bonheur et succès.');
+    article.appendChild(msg);
+    zone.appendChild(article);
+  });
+}
+function chargerActivitesCef(){const token=state.token;if(!token)return;const active=()=>state.token===token&&checkInactivityV547();google.script.run.withSuccessHandler(resp=>{if(active())renderActivitesCef(resp)}).withFailureHandler(()=>{if(active())renderActivitesCef({items:[]})}).obtenirActivitesCefPortail()}
+function renderActivitesCef(resp){const items=(resp&&Array.isArray(resp.items))?resp.items:[],z=$('#cefActivities'),st=$('#cefStatus'),ds=$('#cefDescription');z.innerHTML='';if(!items.length){st.textContent='Aucune activité en cours';ds.textContent='Les sondages, élections et formations publiés par la CEF apparaîtront ici.';return}st.textContent=items.length===1?'1 activité publiée':items.length+' activités publiées';ds.textContent='Commission électorale et formation (CEF)';items.forEach(a=>{const type=String(a.type_activite||'').toUpperCase(),emoji=type==='FORMATION'?'🎓':(type==='ELECTION'?'🗳️':'📊'),label=type==='FORMATION'?'Formation':(type==='ELECTION'?'Élection':'Sondage'),d=document.createElement('div');d.className='li';const ic=document.createElement('div');ic.className='ic io';ic.textContent=emoji;const lab=document.createElement('div');lab.className='lab';const title=document.createElement('b');title.textContent=a.titre||label;const meta=document.createElement('span');let m=label;if(a.date_debut)m+=' • '+formatDate(a.date_debut);if(a.date_fin)m+=' • Fin : '+formatDate(a.date_fin);if(a.lieu)m+=' • '+a.lieu;meta.textContent=m;lab.appendChild(title);lab.appendChild(meta);d.appendChild(ic);d.appendChild(lab);if(a.url_action){const act=document.createElement('a');act.className='btn';act.href=a.url_action;act.target='_blank';act.rel='noopener';act.style.textDecoration='none';act.style.display='inline-grid';act.style.placeItems='center';act.textContent=type==='FORMATION'?'Accéder':(type==='ELECTION'?'Voter':'Répondre');d.appendChild(act)}z.appendChild(d)})}
+// V54.6 — contrôle explicite, montants en centimes et période civile indépendante.
+const PROOF_AMOUNT_IDS_V546=['proofTotal','proofSavings','proofSolidarity','proofLoan','proofInvest','proofOther'];
+let proofSendingV546=false;
+function proofValues(){
+  const values=PROOF_AMOUNT_IDS_V546.map(id=>{
+    const el=$('#'+id),raw=el.value.trim();
+    if(el.validity.badInput||el.validity.rangeUnderflow||el.validity.stepMismatch)return null;
+    if(raw==='')return 0;
+    const n=Number(raw);
+    if(!Number.isFinite(n)||n<0||!Number.isSafeInteger(Math.round(n*100)))return null;
+    return Math.round(n*100);
+  });
+  const valid=values.every(n=>n!==null);
+  const [total,savings,solidarity,loan,invest,other]=values.map(n=>n===null?0:n);
+  const details=savings+solidarity+loan+invest+other;
+  return{valid:valid&&Number.isSafeInteger(details),total:total/100,savings:savings/100,solidarity:solidarity/100,loan:loan/100,invest:invest/100,other:other/100,details:details/100,gap:(total-details)/100};
+}
+function proofPeriodV546(){
+  const month=$('#proofMonth').value,year=$('#proofYear').value.trim();
+  const period=/^[1-9]\d{3}$/.test(year)&&/^(0[1-9]|1[0-2])$/.test(month)?year+'-'+month:'';
+  $('#proofPeriod').value=period;return period;
+}
+function proofAmountErrorV546(r){
+  if(!r.valid)return 'Saisissez des montants positifs ou nuls, avec deux décimales au maximum.';
+  if(r.total<=0||r.details<=0)return 'Le total et le détail doivent être supérieurs à zéro.';
+  if(r.gap!==0)return 'Le total déposé doit être égal à la somme des détails.';
+  if(state.mutuelleCode==='MUSO'&&r.invest!==0)return 'L’investissement n’est pas disponible dans ce formulaire MuSo.';
+  return '';
+}
+function updateProofControl(){
+  const r=proofValues();
+  $('#proofTotalDisplay').textContent=money(r.total);$('#proofDetails').textContent=money(r.details);$('#proofGap').textContent=money(r.gap);
+  // Le bouton reste accessible pour expliquer une saisie incomplète au lieu de bloquer silencieusement.
+  $('#sendProofBtn').disabled=proofSendingV546;$('#verifyProofBtn').disabled=proofSendingV546;
+  proofPeriodV546();
+}
+PROOF_AMOUNT_IDS_V546.forEach(id=>$('#'+id).addEventListener('input',()=>{state.verified=false;updateProofControl()}));
+['proofMonth','proofYear','proofDate','proofFile','proofLoanId','proofOtherLabel','proofRef'].forEach(id=>$('#'+id).addEventListener('change',updateProofControl));
+$('#verifyProofBtn').addEventListener('click',()=>{
+  const err=proofAmountErrorV546(proofValues());state.verified=!err;
+  setMsg('proofMsg',err||('Montant vérifié en '+state.currency+'. Vous pouvez envoyer votre preuve.'),!!err,!err);updateProofControl();
+});
+$('#proofForm').addEventListener('submit',sendProof);
+function sendProof(e){
+  e.preventDefault();if(proofSendingV546)return;
+  const fail=msg=>setMsg('proofMsg',msg,true);
+  if(!state.token){fail('Session expirée. Reconnectez-vous.');return;}
+  const periode=proofPeriodV546(),datePaiement=$('#proofDate').value;
+  if(!periode){fail('Choisissez le mois et indiquez l’année d’affectation (4 chiffres). Les paiements anticipés sont autorisés.');return;}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(datePaiement)||!$('#proofDate').validity.valid){fail('Indiquez la date réelle du paiement.');return;}
+  const r=proofValues(),err=proofAmountErrorV546(r),file=$('#proofFile').files[0];
+  if(err){state.verified=false;fail(err);return;}
+  // Vérification automatique au toucher : le contrôle serveur reste inchangé.
+  state.verified=true;
+  if(!file||!file.size){fail('Choisissez un document justificatif non vide.');return;}
+  if(file.size>3*1024*1024){fail('Le fichier dépasse 3 Mo. Utilisez le portail Apps Script habituel pour un document plus volumineux.');return;}
+  const mime=String(file.type||'').toLowerCase().replace('image/jpg','image/jpeg');
+  if(!/\.(pdf|jpe?g|png)$/i.test(file.name)||(mime&&!['application/pdf','image/jpeg','image/png'].includes(mime))){fail('Format non accepté. Choisissez un PDF, un JPEG/JPG ou un PNG. Pour une photo HEIC, exportez-la en JPEG.');return;}
+  if(file.name.length>180){fail('Le nom du fichier est trop long. Renommez le document.');return;}
+  const loanId=$('#proofLoanId').value,otherLabel=$('#proofOtherLabel').value.trim(),reference=$('#proofRef').value.trim();
+  if(r.loan>0&&!loanId){fail('Choisissez le prêt concerné.');return;}
+  if(r.other>0&&!otherLabel){fail('Précisez à quoi correspond le montant « Autre ».');return;}
+  if(otherLabel.length>150||reference.length>100){fail('Le libellé « Autre » ou la référence est trop long.');return;}
+  const token=state.token,mutuelle=state.mutuelleCode;
+  const active=()=>state.token===token&&state.mutuelleCode===mutuelle&&checkInactivityV547();
+  proofSendingV546=true;updateProofControl();loading(true,'Envoi sécurisé de votre preuve…');
+  const finish=()=>{if(!active())return false;proofSendingV546=false;updateProofControl();loading(false);return true;};
+  const reader=new FileReader();
+  reader.onerror=reader.onabort=()=>{if(finish())fail('Le fichier ne peut pas être lu. Choisissez-le à nouveau.');};
+  reader.onload=()=>{
+    if(!active())return;
+    const raw=String(reader.result||''),base64=raw.includes(',')?raw.split(',')[1]:raw;
+    if(!base64){if(finish())fail('Le fichier est illisible.');return;}
+    const payload={periode,datePaiement,totalDepose:r.total,cotisation:r.savings,miseNiveau:0,solidarite:r.solidarity,remboursement:r.loan,investissement:r.invest,autre:r.other,libelleAutre:otherLabel,reference,pretId:loanId,nomFichier:file.name,mimeType:mime,base64};
+    try{
+      google.script.run.withSuccessHandler(resp=>{
+        if(!finish())return;
+        if(!resp||typeof resp!=='object'||resp.ok===false){fail('Réception non confirmée. Consultez vos preuves avant de réessayer.');return;}
+        if(Array.isArray(resp.preuves))renderProofs(resp.preuves);
+        const confirmed=mutuelle==='MUSO'?resp.ecam&&resp.ecam.synchronise===true:resp.supabase&&resp.supabase.ok===true;
+        const localResponse=Array.isArray(resp.preuves);
+        if(confirmed){resetProofFormV546();}
+        if(confirmed)setMsg('proofMsg','Transmission confirmée par le serveur. Votre preuve attend le contrôle du responsable ; aucun paiement n’est encore validé.',false,true);
+        else if(localResponse)fail('Transmission à ECAM Gestion non confirmée. Consultez « Mes preuves envoyées » et contactez le responsable avant tout nouvel envoi. Vos champs restent renseignés.');
+        else fail('Réception non confirmée. Consultez vos preuves et contactez le responsable avant de réessayer.');
+      }).withFailureHandler(err=>{if(finish())fail('Envoi non confirmé : '+errorText(err)+' Consultez vos preuves avant de réessayer.');}).enregistrerPreuvePaiementEcamV1(token,payload);
+    }catch(err){if(finish())fail('Impossible de joindre le serveur. Consultez vos preuves avant de réessayer.');}
+  };
+  try{reader.readAsDataURL(file);}catch(err){if(finish())fail('Impossible de lire le justificatif.');}
+}
+function initProofDates(){const d=new Date(),pad=n=>String(n).padStart(2,'0');$('#proofDate').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());$('#proofMonth').value='';$('#proofYear').value=String(d.getFullYear());proofPeriodV546();}
+function resetProofFormV546(){proofSendingV546=false;$('#proofForm').reset();initProofDates();state.verified=false;updateProofControl();}
+initProofDates();updateProofControl();
+$('#pdf').addEventListener('click',()=>{if(!checkInactivityV547())return;const token=state.token,active=()=>state.token===token&&checkInactivityV547();loading(true,'Création de votre relevé PDF…');google.script.run.withSuccessHandler(file=>{if(!active())return;downloadBase64(file);setMsg('pdfMsg','Relevé téléchargé sur votre appareil.',false,true);loading(false)}).withFailureHandler(err=>{if(!active())return;setMsg('pdfMsg',errorText(err),true);loading(false)}).genererRelevePortailV14G(token,$('#cycle').value)});
+function downloadProof(id){if(!checkInactivityV547())return;const token=state.token,active=()=>state.token===token&&checkInactivityV547();loading(true,'Préparation de la preuve…');google.script.run.withSuccessHandler(file=>{if(!active())return;downloadBase64(file);loading(false)}).withFailureHandler(err=>{if(!active())return;setMsg('proofMsg',errorText(err),true);loading(false)}).telechargerPreuvePaiementEcamV1(token,id)}
+function downloadBase64(file){const binary=atob(file.base64),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);const url=URL.createObjectURL(new Blob([bytes],{type:file.mimeType||'application/octet-stream'})),a=document.createElement('a');a.href=url;a.download=file.nomFichier||'ECAM_document';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+
+
+// Sécurité d'interface : une erreur JavaScript ne doit jamais laisser le voile de chargement affiché.
+window.addEventListener('error',function(ev){
+  console.error('ECAM FinInc erreur interface :',ev.error||ev.message);
+  loading(false);
+});
+window.addEventListener('unhandledrejection',function(ev){
+  console.error('ECAM FinInc promesse rejetée :',ev.reason);
+  loading(false);
+});
+
+
+/* ECAM FinInc V54 TEST : affichage sécurisé des cartes de circonstance */
+function ecamViderCartesCirconstanceV5420(){
+  const zone=document.getElementById('ecamCircCards');
+  if(zone) zone.replaceChildren();
+}
+function ecamAfficherCartesCirconstanceV5420(token, code, numeroCompte){
+  const zone=document.getElementById('ecamCircCards');
+  if(!zone || !token) return;
+  zone.replaceChildren();
+  const mutuelle=String(code||'').toUpperCase();
+  if(mutuelle!=='MIDEM'&&mutuelle!=='MUSO')return;
+  const storageKey='ecamCircFermees:'+mutuelle+':'+String(numeroCompte||'');
+  const lireFermees=()=>{try{
+    const a=JSON.parse(localStorage.getItem(storageKey)||'[]');
+    return Array.isArray(a)?a.map(String):[];
+  }catch(e){return[];}};
+  const enregistrerFermees=a=>{try{localStorage.setItem(storageKey,JSON.stringify(a.slice(-50)));}catch(e){}};
+  const ecrireCartes=function(reponse){
+    if(state.token!==token || state.mutuelleCode!==mutuelle)return;
+    if(!reponse || reponse.ok!==true || reponse.mutuelle!==mutuelle){
+      console.warn('Cartes de circonstance : réponse de mutuelle incohérente.');return;
+    }
+    const ignore=new Set(lireFermees());
+    zone.replaceChildren();
+    (Array.isArray(reponse.items)?reponse.items:[]).forEach(function(c){
+      const id=String(c.id||''); if(!id||ignore.has(id))return;
+      const card=document.createElement('section');
+      card.className='ecam-circ';card.dataset.mut=mutuelle;
+      const fermer=document.createElement('button');
+      fermer.type='button';fermer.textContent='×';fermer.setAttribute('aria-label','Fermer cette carte');
+      fermer.addEventListener('click',function(){
+        const fermees=lireFermees();
+        if(!fermees.includes(id))fermees.push(id);
+        enregistrerFermees(fermees);card.remove();
+      });
+      const titre=document.createElement('h3');titre.textContent=String(c.titre||'');
+      const message=document.createElement('p');message.textContent=String(c.message||'');
+      card.appendChild(fermer);card.appendChild(titre);card.appendChild(message);
+      zone.appendChild(card);
+    });
+  };
+  try{
+    google.script.run.withSuccessHandler(ecrireCartes)
+      .withFailureHandler(function(er){
+        if(state.token!==token)return;
+        zone.replaceChildren();
+        console.warn('Cartes de circonstance indisponibles',er && er.message || er);
+      }).ecamFinincCartesCirconstanceSessionV5420(token);
+  }catch(er){console.warn('Appel cartes indisponible',er);}
+}
+
+</script>
+<div id="loading" class="loading hidden"><div id="loadingText" class="loading-card">Chargement…</div></div>
+<!-- ECAM FinInc V54.5.1 — carte seule et agrandissement tactile. -->
+<style id="ecam-cartes-mobiles-v545">
+.ecam-anniv-contenu-v545{flex:1 1 0!important;min-width:0!important;max-width:100%!important;overflow-wrap:anywhere}
+#birthdayToday{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#birthdayToday article{min-width:0;max-width:100%;box-sizing:border-box}
+#birthdayToday .ecam-anniv-mini-v545{display:block;width:180px;max-width:100%;margin:8px auto;padding:0!important;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:inherit;font:inherit;cursor:zoom-in;box-sizing:border-box;touch-action:manipulation;appearance:none;-webkit-appearance:none;min-height:0!important}
+#birthdayToday .ecam-anniv-mini-v545 img{display:block!important;width:auto!important;max-width:min(100%,180px)!important;height:auto!important;max-height:136px!important;object-fit:contain!important;margin:auto!important;background:transparent!important;border:0!important;border-radius:6px!important;box-shadow:none!important}
+
+#birthdayToday .ecam-anniv-mini-v545:focus-visible{outline:3px solid #f8db89;outline-offset:3px}
+#ecam-anniv-dialog-v545{box-sizing:border-box;width:min(94vw,760px);max-width:calc(100vw - 16px);max-height:92vh;max-height:92dvh;margin:auto;padding:12px;border:1px solid #d4dbe5;border-radius:16px;background:#fff;color:#102b58;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 60px #0005}
+#ecam-anniv-dialog-v545:not([open]){display:none}
+#ecam-anniv-dialog-v545::backdrop{background:rgba(12,24,45,.84)}
+#ecam-anniv-dialog-v545 .ecam-anniv-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-width:0}
+#ecam-anniv-dialog-v545 .ecam-anniv-dialog-title{font-size:15px;font-weight:700;overflow-wrap:anywhere;margin:0;min-width:0}
+#ecam-anniv-dialog-v545 .ecam-anniv-fermer{flex:none;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #c8d3e2;border-radius:10px;background:#f1f5f9;color:#102b58;font:700 14px system-ui;cursor:pointer}
+#ecam-anniv-dialog-v545 .ecam-anniv-image-grand{display:block;max-width:100%;width:auto;height:auto;max-height:calc(80vh - 60px);max-height:calc(80dvh - 60px);object-fit:contain;margin:auto;border-radius:8px}
+@media(max-width:400px){#birthdayToday .ecam-anniv-mini-v545{width:164px}#birthdayToday .ecam-anniv-mini-v545 img{max-width:min(100%,164px)!important;max-height:124px!important}}
+</style>
+<script id="ecam-cartes-mobiles-script-v545">
+(function(){
+  'use strict';
+  const zone=document.getElementById('birthdayToday');
+  if(!zone||document.getElementById('ecam-anniv-dialog-v545'))return;
+  const content=zone.parentElement;
+  if(content)content.classList.add('ecam-anniv-contenu-v545');
+  const dialog=document.createElement('dialog');
+  if(typeof dialog.showModal!=='function')return;
+  dialog.id='ecam-anniv-dialog-v545';
+  dialog.setAttribute('aria-labelledby','ecam-anniv-titre-v545');
+  const head=document.createElement('div');head.className='ecam-anniv-dialog-head';
+  const title=document.createElement('h2');title.id='ecam-anniv-titre-v545';title.className='ecam-anniv-dialog-title';title.textContent='Carte d’anniversaire';
+  const close=document.createElement('button');close.type='button';close.className='ecam-anniv-fermer';close.textContent='Fermer ×';close.setAttribute('aria-label','Fermer la carte');
+  const big=document.createElement('img');big.className='ecam-anniv-image-grand';big.alt='Carte agrandie';
+  head.append(title,close);dialog.append(head,big);document.body.appendChild(dialog);
+  let trigger=null, tokenAtOpen=null;
+  function session(){return typeof state!=='undefined'?state.token:null;}
+  function fermer(){if(dialog.open)dialog.close();}
+  close.addEventListener('click',fermer);
+  dialog.addEventListener('click',function(e){if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)fermer();});
+  dialog.addEventListener('close',function(){big.removeAttribute('src');const old=trigger;trigger=null;tokenAtOpen=null;if(old&&old.isConnected&&session())old.focus({preventScroll:true});});
+  function adapter(){
+    if(dialog.open&&(!trigger||!trigger.isConnected||session()!==tokenAtOpen))fermer();
+    zone.querySelectorAll('article img').forEach(function(img){
+      if(img.closest('.ecam-anniv-mini-v545'))return;
+      const button=document.createElement('button');button.type='button';button.className='ecam-anniv-mini-v545';button.setAttribute('aria-label','Agrandir la carte');button.setAttribute('aria-haspopup','dialog');
+
+      img.parentNode.insertBefore(button,img);button.append(img);
+      img.addEventListener('error',function(){button.remove();if(trigger===button)fermer();},{once:true});
+      button.addEventListener('click',function(){
+        if(!session()||!img.isConnected||!img.src)return;
+        const article=button.closest('article');
+        title.textContent=article&&article.firstElementChild?article.firstElementChild.textContent:'Carte d’anniversaire';
+        big.src=img.currentSrc||img.src;big.alt=img.alt||'Carte agrandie';trigger=button;tokenAtOpen=session();
+        dialog.showModal();close.focus();
+      });
+    });
+  }
+  new MutationObserver(adapter).observe(zone,{childList:true,subtree:true});
+  const portal=document.getElementById('portal');
+  if(portal)new MutationObserver(function(){if(portal.classList.contains('hidden')||!session()||session()!==tokenAtOpen)fermer();}).observe(portal,{attributes:true,attributeFilter:['class','hidden']});
+  adapter();
+})();
+</script>
+<!-- FIN ECAM FinInc V54.8 TEST -->
+<script src="./pwa.js"></script>
+</body>
+</html>
